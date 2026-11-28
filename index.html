@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibel-Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5e9; --card:#fffdf8; --ink:#2b2350; --muted:#6b6488; --gold:#e8a93a; --gold2:#f7d27a;
+  --ot:#f3e2c2; --ot2:#e9cf9f; --nt:#d7eef0; --nt2:#b5dfe3; --ok:#2e9e6b; --bad:#d9534f;
+  --line:#c9b48a; --shadow:0 6px 0 rgba(43,35,80,.12), 0 10px 24px rgba(43,35,80,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,245,233,.92);backdrop-filter:blur(6px);border-bottom:1px solid #eadfc8}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.logo{font-weight:900;font-size:20px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.logo small{font-weight:700;color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.pts{font-weight:800;background:#fff;border-radius:999px;padding:4px 12px;box-shadow:0 2px 0 #eadfc8;white-space:nowrap}
+.lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 0 #eadfc8}
+.lang button{padding:4px 9px;border-radius:999px;font-weight:800;font-size:13px;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:16px;font-weight:900;background:var(--gold);color:#3a2700;box-shadow:0 5px 0 #b97f1c;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b97f1c}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:0 5px 0 #ddd2bb}
+.btn.big{font-size:22px;padding:18px 34px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:20px}
+h1,h2,h3{margin:0;line-height:1.15}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.row{display:flex;gap:12px;align-items:center}
+main{padding:20px 0 120px}
+
+/* narrator */
+.narr{display:flex;gap:10px;align-items:flex-end}
+.dove{width:84px;flex:none}
+.bubble{position:relative;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 3px 0 #eadfc8;font-weight:700;line-height:1.45}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+
+/* start */
+.hero{text-align:center;padding-top:16px}
+.hero h1{font-size:44px;font-weight:900;letter-spacing:-.5px}
+.hero .sub{font-size:18px;color:var(--muted);margin:8px 0 22px}
+.hero .dove{width:150px;margin:0 auto}
+.langpick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
+.langpick button{background:#fff;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 4px 0 #e2d6bd;border:3px solid transparent;min-width:120px}
+.langpick button.on{border-color:var(--ink)}
+.langpick .fl{font-size:24px;display:block}
+
+/* map */
+.map{position:relative;margin:0 -16px}
+.region{position:absolute;left:0;right:0;border-radius:28px}
+.region.ot{background:linear-gradient(180deg,var(--ot),#f7ead2)}
+.region.nt{background:linear-gradient(180deg,var(--nt),#e8f6f7)}
+.deco{position:absolute;font-size:38px;opacity:.55;pointer-events:none}
+.map svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.banner{position:absolute;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:900;padding:9px 18px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.18);font-size:15px;text-align:center}
+.banner.bridge{background:#fff;color:var(--ink);border:2px dashed var(--line);box-shadow:none;font-weight:800;white-space:normal;width:min(80%,360px)}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:150px}
+.node .disc{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#fff;box-shadow:0 6px 0 #d9c9a5;border:4px solid #fff;position:relative}
+.node .lbl{margin-top:8px;font-weight:800;font-size:14px;text-align:center;line-height:1.2;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:10px}
+.node .num{position:absolute;top:-6px;left:-6px;background:var(--ink);color:#fff;font-size:12px;font-weight:900;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.node .st{position:absolute;bottom:-10px;font-size:14px;letter-spacing:-1px;background:#fff;border-radius:999px;padding:0 5px}
+.node.done .disc{background:var(--gold2);box-shadow:0 6px 0 #c8962f}
+.node.cur .disc{border-color:var(--gold);animation:pulse 1.6s infinite}
+.node.locked .disc{filter:grayscale(1);opacity:.55}
+.node.soon .disc{background:#fffaf0;border:3px dashed var(--line);box-shadow:none;opacity:.85}
+.node.soon .lbl:after{content:" ·  " attr(data-soon);color:var(--muted);font-weight:700}
+@keyframes pulse{0%,100%{box-shadow:0 6px 0 #d9c9a5,0 0 0 0 rgba(232,169,58,.55)}50%{box-shadow:0 6px 0 #d9c9a5,0 0 0 14px rgba(232,169,58,0)}}
+
+/* lesson */
+.lhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.lhead .x{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 3px 0 #eadfc8;font-size:20px;font-weight:900}
+.lhead h2{font-size:22px}
+.lhead .ref{font-size:13px;color:var(--muted);font-weight:700}
+.dots{display:flex;gap:5px;margin-left:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e2d6bd}
+.dots i.on{background:var(--gold)}
+.scene{height:230px;border-radius:24px;display:grid;place-items:center;font-size:96px;background:radial-gradient(circle at 50% 40%,#fff,var(--ot) 75%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6);margin-bottom:16px;position:relative;overflow:hidden;letter-spacing:6px}
+.scene.dark{background:radial-gradient(circle at 50% 40%,#4a4370,#1d1838 75%)}
+.scene.sky{background:radial-gradient(circle at 50% 40%,#fff,var(--nt2) 80%)}
+.scene.has-img{height:min(54vw,380px);background:#2b2350}
+.sceneimg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.scene.has-img:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(20,14,40,.28));z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fx .p{position:absolute;border-radius:50%;background:rgba(255,248,220,.9);box-shadow:0 0 8px rgba(255,240,190,.9)}
+.fx-rain .p{width:2px;height:22px;border-radius:2px;background:linear-gradient(transparent,rgba(220,235,255,.85));box-shadow:none}
+.fx-embers .p{background:#ffb347;box-shadow:0 0 10px #ff8a00}
+.fx-stars .p{background:#fff;box-shadow:0 0 6px #fff}
+.fx-water .p{background:rgba(220,245,255,.8);box-shadow:0 0 6px rgba(200,240,255,.9)}
+.fx-sparkle .p{border-radius:2px;transform:rotate(45deg);background:#fff6c8;box-shadow:0 0 10px #ffd96a}
+.glint{position:absolute;top:0;bottom:0;width:35%;pointer-events:none;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent)}
+.burst{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff3b0;box-shadow:0 0 12px #ffd54f;pointer-events:none;z-index:3}
+.bubble .w{display:inline-block}
+.dove .wing{transform-box:fill-box;transform-origin:15% 70%}
+@media (prefers-reduced-motion:reduce){.fx,.glint{display:none}}
+.scene .day{z-index:2;position:absolute;top:12px;left:12px;font-size:14px;font-weight:900;background:#fff;border-radius:999px;padding:4px 12px;letter-spacing:0}
+.takeaway{margin-top:14px;background:#fff6dd;border:2px solid var(--gold2);border-radius:18px;padding:14px 16px;font-weight:800}
+.takeaway b{display:block;color:#a26d10;font-size:13px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.controls{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+.iconbtn{width:54px;padding:14px 0}
+
+/* quiz */
+.bar{height:12px;background:#ece2cb;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .4s}
+.q{font-size:24px;font-weight:900;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;border-radius:16px;padding:16px 18px;text-align:left;font-weight:800;font-size:19px;box-shadow:0 4px 0 #e2d6bd;border:3px solid transparent;display:flex;gap:12px;align-items:center}
+.opt .k{width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:14px;flex:none}
+.opt.ok{border-color:var(--ok);background:#e6f6ee}
+.opt.bad{border-color:var(--bad);background:#fdecec}
+.opt.dim{opacity:.5}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.slot{min-width:44px;min-height:44px;border-radius:12px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;padding:6px 10px;font-weight:800;font-size:14px;background:#fffaf0}
+.slot.f{border-style:solid;border-color:var(--ok);background:#e6f6ee}
+.feedback{margin-top:16px;min-height:96px}
+
+/* result */
+.stars{font-size:64px;display:flex;justify-content:center;gap:8px;margin:12px 0}
+.stars span{display:inline-block}
+.stars .off{filter:grayscale(1);opacity:.3}
+.big-num{font-size:40px;font-weight:900}
+
+/* certificate */
+.cert{background:#fffdf5;border-radius:10px;padding:34px 26px;text-align:center;position:relative;border:10px double var(--gold);box-shadow:var(--shadow)}
+.cert .seal{font-size:54px}
+.cert h1{font-size:40px;letter-spacing:3px;text-transform:uppercase;color:#8a5a00;margin:6px 0 14px}
+.cert .nm{font-size:34px;font-weight:900;border-bottom:2px solid var(--line);display:inline-block;min-width:60%;padding:4px 10px;margin:10px 0}
+.cert .meta{display:flex;justify-content:space-between;margin-top:26px;font-size:14px;color:var(--muted);font-weight:700;gap:10px}
+.cert .meta div{border-top:1px solid var(--line);padding-top:6px;flex:1}
+.nameinput{width:100%;font:inherit;font-size:20px;font-weight:800;padding:14px 16px;border-radius:14px;border:3px solid #e2d6bd;background:#fff;color:var(--ink);margin-bottom:16px}
+.nameinput:focus{outline:none;border-color:var(--gold)}
+
+/* misc */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:50;max-width:90vw;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(30,25,55,.45);display:grid;place-items:center;z-index:40;padding:16px}
+.modal{max-width:440px;width:100%}
+.proto{position:fixed;right:12px;top:64px;z-index:30;font-size:12px;opacity:.7}
+.proto>button{background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;box-shadow:0 3px 0 #ddd2bb}
+.proto .pnl{position:absolute;right:0;top:40px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:10px;display:none;width:220px}
+.proto.open .pnl{display:grid;gap:6px}
+.proto .pnl button{text-align:left;padding:8px 10px;border-radius:10px;background:var(--bg);font-weight:700}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:60;pointer-events:none}
+@media (max-width:520px){
+  .hero h1{font-size:34px}.q{font-size:21px}.opt{font-size:17px}.scene{height:190px;font-size:72px}
+  .logo small{display:none}.cert h1{font-size:28px}.cert .nm{font-size:26px}
+}
+@media print{
+  header.top,.proto,.no-print{display:none!important}
+  body{background:#fff} main{padding:0}
+  .cert{box-shadow:none;margin-top:40px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">🕊️ Bibel-Quest <small>Prototyp</small></div>
+  <div class="spacer"></div>
+  <div class="pts" id="pts" title="Punkte">⭐ 0</div>
+  <button class="pts" id="voice" title="Auto-Vorlesen">🔇</button>
+  <div class="lang" id="langbar"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="proto" id="proto">
+  <div class="pnl">
+    <b style="padding:2px 6px">Макет · для проверки</b>
+    <button data-p="unlock">🔓 Открыть всё</button>
+    <button data-p="final">🏆 К итоговому тесту</button>
+    <button data-p="cert">📜 К сертификату</button>
+    <button data-p="reset">↺ Сбросить прогресс</button>
+  </div>
+  <button onclick="this.parentNode.classList.toggle('open')">⚙ Макет</button>
+</div>
+
+<script type="module">
+/* ---------- Motion (Framer Motion) via CDN ESM, with silent fallback ---------- */
+let M = null;
+try { M = await import('https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm'); } catch (e) { console.warn('Motion not loaded, no animations'); }
+const anim = (el, kf, o) => { if (M && el) try { return M.animate(el, kf, o); } catch (e) {} };
+const stag = (d) => M ? M.stagger(d) : 0;
+
+/* ---------- helpers ---------- */
+const L = (de, en, uk) => ({ de, en, uk });
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- UI strings ---------- */
+const UI = {
+  de: { tagline: 'Eine Reise durch die Bibel – vom Alten zum Neuen Testament', start: 'Los geht’s!', hello: 'Hallo! Ich bin Lumi, die Taube. Ich begleite dich durch die schönsten Geschichten der Bibel. Komm mit!',
+    ot: 'Altes Testament', nt: 'Neues Testament', bridge: 'Gott verspricht einen Retter …', final: 'Abschlusstest', cert: 'Urkunde',
+    back: 'Zurück', next: 'Weiter', toQuiz: 'Zum Quiz', listen: 'Vorlesen', remember: 'Merke dir', question: 'Frage', of: 'von',
+    correct: ['Super!', 'Richtig!', 'Toll gemacht!', 'Genau so!'], wrong: 'Fast! Schau noch einmal hin.', hint: 'Tipp', orderHint: 'Tippe die Bilder in der richtigen Reihenfolge an.',
+    lessonDone: 'Station geschafft!', points: 'Punkte', toMap: 'Zur Karte', again: 'Nochmal', soon: 'bald', soonTitle: 'Bald verfügbar',
+    soonText: 'Diese Station ist im Prototyp noch leer. Hier erzählt Lumi bald:', locked: 'Schaffe zuerst die Station davor!', close: 'OK',
+    finalIntro: '10 Fragen aus deiner ganzen Reise. Ab 7 richtigen Antworten bekommst du deine Urkunde!', finalLocked: 'Schaffe zuerst alle 12 Stationen!',
+    startTest: 'Test starten', passed: 'Bestanden! Du bist ein echter Bibel-Entdecker!', failed: 'Noch nicht ganz – du schaffst das!', getCert: 'Urkunde holen', tryAgain: 'Nochmal versuchen',
+    yourName: 'Wie heißt du? Dein Name kommt auf die Urkunde', namePh: 'Dein Name', certLine1: 'Diese Urkunde erhält', certLine2: 'für die erfolgreiche Reise durch die Bibel – vom Alten zum Neuen Testament.',
+    print: 'Drucken / als PDF speichern', date: 'Datum', stars: 'Sterne', right: 'richtig', mapHello: 'Wähle die nächste Station auf deinem Weg!', station: 'Station', certReady: 'Glückwunsch! Hier ist deine Urkunde.' },
+  en: { tagline: 'A journey through the Bible – from the Old to the New Testament', start: 'Let’s go!', hello: 'Hi! I’m Lumi the dove. I’ll guide you through the most wonderful stories of the Bible. Come along!',
+    ot: 'Old Testament', nt: 'New Testament', bridge: 'God promises a Saviour …', final: 'Final test', cert: 'Certificate',
+    back: 'Back', next: 'Next', toQuiz: 'To the quiz', listen: 'Read aloud', remember: 'Remember', question: 'Question', of: 'of',
+    correct: ['Great!', 'Correct!', 'Well done!', 'Exactly!'], wrong: 'Almost! Take another look.', hint: 'Hint', orderHint: 'Tap the pictures in the right order.',
+    lessonDone: 'Station complete!', points: 'points', toMap: 'Back to map', again: 'Again', soon: 'soon', soonTitle: 'Coming soon',
+    soonText: 'This station is still empty in the prototype. Soon Lumi will tell you:', locked: 'Finish the station before this one first!', close: 'OK',
+    finalIntro: '10 questions from your whole journey. Get 7 right and you earn your certificate!', finalLocked: 'Finish all 12 stations first!',
+    startTest: 'Start test', passed: 'Passed! You are a true Bible explorer!', failed: 'Not quite yet – you can do it!', getCert: 'Get certificate', tryAgain: 'Try again',
+    yourName: 'What’s your name? It will go on your certificate', namePh: 'Your name', certLine1: 'This certificate is awarded to', certLine2: 'for successfully completing the journey through the Bible – from the Old to the New Testament.',
+    print: 'Print / save as PDF', date: 'Date', stars: 'Stars', right: 'correct', mapHello: 'Pick the next station on your path!', station: 'Station', certReady: 'Congratulations! Here is your certificate.' },
+  uk: { tagline: 'Подорож Біблією — від Старого до Нового Завіту', start: 'Вперед!', hello: 'Привіт! Я Люмі, голубка. Я проведу тебе найкращими історіями Біблії. Ходімо!',
+    ot: 'Старий Завіт', nt: 'Новий Завіт', bridge: 'Бог обіцяє Спасителя …', final: 'Підсумковий тест', cert: 'Сертифікат',
+    back: 'Назад', next: 'Далі', toQuiz: 'До вікторини', listen: 'Прочитати вголос', remember: 'Запам’ятай', question: 'Питання', of: 'з',
+    correct: ['Супер!', 'Правильно!', 'Молодець!', 'Саме так!'], wrong: 'Майже! Подивись ще раз.', hint: 'Підказка', orderHint: 'Натискай на картинки в правильному порядку.',
+    lessonDone: 'Станцію пройдено!', points: 'балів', toMap: 'До карти', again: 'Ще раз', soon: 'скоро', soonTitle: 'Скоро буде',
+    soonText: 'У прототипі ця станція ще порожня. Незабаром Люмі розповість:', locked: 'Спершу пройди попередню станцію!', close: 'Добре',
+    finalIntro: '10 питань з усієї подорожі. За 7 правильних відповідей отримаєш сертифікат!', finalLocked: 'Спершу пройди всі 12 станцій!',
+    startTest: 'Почати тест', passed: 'Тест складено! Ти чудово знаєш Біблію!', failed: 'Ще трохи — у тебе вийде!', getCert: 'Отримати сертифікат', tryAgain: 'Спробувати ще',
+    yourName: 'Як тебе звати? Ім’я буде на сертифікаті', namePh: 'Твоє ім’я', certLine1: 'Цей сертифікат отримує', certLine2: 'за успішне проходження подорожі Біблією — від Старого до Нового Завіту.',
+    print: 'Друкувати / зберегти PDF', date: 'Дата', stars: 'Зірки', right: 'правильно', mapHello: 'Обери наступну станцію на своєму шляху!', station: 'Станція', certReady: 'Вітаю! Ось твій сертифікат.' },
+};
+
+/* ---------- Content ---------- */
+const LESSONS = [
+  { id: 'l1', icon: '🌍', title: L('Die Schöpfung', 'Creation', 'Створення світу'), ref: L('1. Mose 1–2', 'Genesis 1–2', 'Буття 1–2'), full: true,
+    intro: L('Weißt du, woher die Welt kommt? Die Bibel beginnt mit dieser Geschichte!', 'Do you know where the world comes from? The Bible starts with this story!', 'Знаєш, звідки взявся світ? Біблія починається саме з цієї історії!'),
+    slides: [
+      { s: '🌑', bg: 'dark', t: L('Am Anfang war alles dunkel und leer. Aber Gott war schon da.', 'In the beginning everything was dark and empty. But God was already there.', 'На початку все було темне й порожнє. Але Бог уже був.') },
+      { s: '💡', day: 1, t: L('Gott sprach: „Es werde Licht!“ Und es wurde Licht. Gott nannte das Licht Tag und die Dunkelheit Nacht.', 'God said, “Let there be light!” And there was light. God called the light day and the darkness night.', 'Бог сказав: «Нехай буде світло!» І стало світло. Світло Бог назвав днем, а темряву — ніччю.') },
+      { s: '☁️🌊🌳', day: '2–3', bg: 'sky', t: L('Am zweiten Tag machte Gott den Himmel. Am dritten Tag trennte er Land und Meer und ließ Gras, Blumen und Bäume wachsen.', 'On the second day God made the sky. On the third day He separated land and sea and made grass, flowers and trees grow.', 'На другий день Бог створив небо. На третій день Він відділив сушу від моря, і виросли трава, квіти й дерева.') },
+      { s: '☀️🌙⭐', day: 4, bg: 'sky', t: L('Am vierten Tag setzte Gott Sonne, Mond und Sterne an den Himmel – für Tag und Nacht.', 'On the fourth day God put the sun, moon and stars in the sky – for day and night.', 'На четвертий день Бог поставив на небі сонце, місяць і зорі — для дня і ночі.') },
+      { s: '🐟🐦', day: 5, bg: 'sky', t: L('Am fünften Tag füllte Gott das Wasser mit Fischen und den Himmel mit Vögeln.', 'On the fifth day God filled the water with fish and the sky with birds.', 'На п’ятий день Бог наповнив воду рибами, а небо — птахами.') },
+      { s: '🦁🐑👫', day: 6, t: L('Am sechsten Tag schuf Gott die Tiere an Land – und die Menschen: Adam und Eva. Gott sah alles an: Es war sehr gut!', 'On the sixth day God made the land animals – and people: Adam and Eve. God looked at everything: it was very good!', 'На шостий день Бог створив тварин на землі — і людей: Адама та Єву. Бог подивився на все: це було дуже добре!') },
+      { s: '😌', day: 7, t: L('Am siebten Tag ruhte Gott. Er segnete diesen Tag als besonderen Ruhetag.', 'On the seventh day God rested. He blessed this day as a special day of rest.', 'На сьомий день Бог відпочив. Він благословив цей день як особливий день відпочинку.') },
+    ],
+    takeaway: L('Die Welt ist ein Geschenk. Gott hat alles mit Liebe gemacht – auch dich!', 'The world is a gift. God made everything with love – you too!', 'Світ — це подарунок. Бог створив усе з любов’ю — і тебе теж!'),
+    quiz: [
+      { type: 'choice', q: L('Was schuf Gott am ersten Tag?', 'What did God create on the first day?', 'Що Бог створив першого дня?'),
+        o: [L('Das Licht', 'Light', 'Світло'), L('Die Tiere', 'The animals', 'Тварин'), L('Die Sonne', 'The sun', 'Сонце')], c: 0,
+        h: L('Gott sprach: „Es werde …“', 'God said, “Let there be …”', 'Бог сказав: «Нехай буде …»') },
+      { type: 'order', q: L('Bringe die Schöpfungstage in die richtige Reihenfolge!', 'Put the days of creation in the right order!', 'Розстав дні створення в правильному порядку!'),
+        items: [L('💡 Licht', '💡 Light', '💡 Світло'), L('☁️ Himmel', '☁️ Sky', '☁️ Небо'), L('🌳 Land & Pflanzen', '🌳 Land & plants', '🌳 Суша й рослини'), L('☀️ Sonne & Mond', '☀️ Sun & moon', '☀️ Сонце й місяць'), L('🐟 Fische & Vögel', '🐟 Fish & birds', '🐟 Риби й птахи'), L('👫 Tiere & Menschen', '👫 Animals & people', '👫 Тварини й люди')] },
+      { type: 'choice', q: L('An welchem Tag schuf Gott Sonne, Mond und Sterne?', 'On which day did God make the sun, moon and stars?', 'Якого дня Бог створив сонце, місяць і зорі?'),
+        o: [L('Am vierten Tag', 'On the fourth day', 'Четвертого дня'), L('Am ersten Tag', 'On the first day', 'Першого дня'), L('Am siebten Tag', 'On the seventh day', 'Сьомого дня')], c: 0,
+        h: L('Zuerst Licht, Himmel und Land – dann erst die Sonne.', 'First light, sky and land – only then the sun.', 'Спочатку світло, небо й суша — а вже потім сонце.') },
+      { type: 'choice', q: L('Was tat Gott am siebten Tag?', 'What did God do on the seventh day?', 'Що Бог зробив сьомого дня?'),
+        o: [L('Er ruhte', 'He rested', 'Відпочив'), L('Er schuf das Meer', 'He made the sea', 'Створив море'), L('Er schuf die Fische', 'He made the fish', 'Створив риб')], c: 0,
+        h: L('Nach so viel Arbeit …', 'After so much work …', 'Після такої великої праці …') },
+    ] },
+  { id: 'l2', icon: '🌈', title: L('Noah und die Arche', 'Noah and the Ark', 'Ной і ковчег'), ref: L('1. Mose 6–9', 'Genesis 6–9', 'Буття 6–9'), full: true,
+    intro: L('Jetzt wird es nass! Hier kommt eine Geschichte über Vertrauen – und über eine Taube wie mich.', 'Now it gets wet! Here is a story about trust – and about a dove like me.', 'Зараз буде мокро! Ось історія про довіру — і про голубку, таку як я.'),
+    slides: [
+      { s: '😔', bg: 'dark', t: L('Viele Jahre später taten die Menschen viel Böses. Nur Noah hörte auf Gott und lebte gerecht.', 'Many years later people did many bad things. Only Noah listened to God and lived rightly.', 'Через багато років люди чинили багато зла. Лише Ной слухався Бога і жив праведно.') },
+      { s: '🪵🔨', t: L('Gott sagte zu Noah: „Baue eine große Arche aus Holz!“ Noah baute sie genau so, wie Gott es gesagt hatte.', 'God said to Noah, “Build a big ark out of wood!” Noah built it exactly as God had told him.', 'Бог сказав Ною: «Збудуй великий ковчег із дерева!» І Ной збудував його саме так, як сказав Бог.') },
+      { s: '🐘🦒🐑', t: L('Noah ging mit seiner Familie in die Arche – und von allen Tieren kam je ein Paar mit.', 'Noah went into the ark with his family – and the animals came along in pairs.', 'Ной увійшов до ковчега зі своєю сім’єю — і тварини прийшли до нього парами.') },
+      { s: '🌧️🚢', bg: 'sky', t: L('Dann regnete es 40 Tage und 40 Nächte. Das Wasser bedeckte die Erde, aber die Arche schwamm sicher.', 'Then it rained for 40 days and 40 nights. Water covered the earth, but the ark floated safely.', 'Потім дощ ішов 40 днів і 40 ночей. Вода вкрила землю, але ковчег безпечно плавав.') },
+      { s: '🕊️🌿', bg: 'sky', t: L('Als der Regen aufhörte, schickte Noah eine Taube los. Sie kam mit einem frischen Olivenblatt zurück – das Land wurde wieder trocken!', 'When the rain stopped, Noah sent out a dove. It came back with a fresh olive leaf – the land was drying out!', 'Коли дощ припинився, Ной випустив голубку. Вона повернулася зі свіжим оливковим листком — земля знову ставала сухою!') },
+      { s: '🌈', bg: 'sky', t: L('Die Arche landete auf den Bergen Ararat. Gott setzte einen Regenbogen an den Himmel: „Nie wieder soll eine Flut die ganze Erde bedecken.“', 'The ark came to rest on the mountains of Ararat. God put a rainbow in the sky: “Never again will a flood cover the whole earth.”', 'Ковчег зупинився на горах Арарат. Бог поставив на небі веселку: «Ніколи більше потоп не вкриє всю землю».') },
+    ],
+    takeaway: L('Gott hält seine Versprechen. Noah vertraute Gott – auch als es schwer war.', 'God keeps His promises. Noah trusted God – even when it was hard.', 'Бог дотримує Своїх обіцянок. Ной довіряв Богові — навіть коли було важко.'),
+    quiz: [
+      { type: 'choice', q: L('Was sollte Noah bauen?', 'What did God tell Noah to build?', 'Що Бог звелів Ною збудувати?'),
+        o: [L('Eine Arche', 'An ark', 'Ковчег'), L('Einen Turm', 'A tower', 'Вежу'), L('Eine Brücke', 'A bridge', 'Міст')], c: 0,
+        h: L('Ein großes Schiff aus Holz …', 'A big ship made of wood …', 'Великий корабель із дерева …') },
+      { type: 'choice', q: L('Wie lange regnete es?', 'How long did it rain?', 'Скільки часу йшов дощ?'),
+        o: [L('40 Tage und 40 Nächte', '40 days and 40 nights', '40 днів і 40 ночей'), L('7 Tage', '7 days', '7 днів'), L('Einen Nachmittag', 'One afternoon', 'Один вечір')], c: 0,
+        h: L('Eine Zahl mit 4 und 0 …', 'A number with a 4 and a 0 …', 'Число з 4 і 0 …') },
+      { type: 'choice', q: L('Was brachte die Taube zurück?', 'What did the dove bring back?', 'Що принесла голубка?'),
+        o: [L('Ein Olivenblatt', 'An olive leaf', 'Оливковий листок'), L('Einen Fisch', 'A fish', 'Рибку'), L('Eine Blume', 'A flower', 'Квітку')], c: 0,
+        h: L('Es ist grün und wächst an einem Baum.', 'It is green and grows on a tree.', 'Він зелений і росте на дереві.') },
+      { type: 'choice', q: L('Was ist das Zeichen für Gottes Versprechen?', 'What is the sign of God’s promise?', 'Що є знаком Божої обіцянки?'),
+        o: [L('Der Regenbogen', 'The rainbow', 'Веселка'), L('Ein Stern', 'A star', 'Зірка'), L('Eine Wolke', 'A cloud', 'Хмара')], c: 0,
+        h: L('Er hat viele Farben.', 'It has many colours.', 'У неї багато кольорів.') },
+    ] },
+  { id: 'l3', icon: '⭐', title: L('Abraham zählt die Sterne', 'Abraham and the Stars', 'Авраам і зорі'), ref: L('1. Mose 12–21', 'Genesis 12–21', 'Буття 12–21'), full: true,
+    teaser: L('Gott verspricht Abraham so viele Nachkommen wie Sterne am Himmel.', 'God promises Abraham as many descendants as stars in the sky.', 'Бог обіцяє Авраамові стільки нащадків, скільки зірок на небі.'),
+    intro: L('Kannst du die Sterne zählen? Abraham sollte es versuchen!', 'Can you count the stars? Abraham was asked to try!', 'Чи можеш ти полічити зорі? Авраамові Бог запропонував спробувати!'),
+    slides: [
+      { s: '🏠🐪', t: L('Gott sagte zu Abraham: „Zieh aus deinem Land in ein Land, das ich dir zeigen werde.“ Abraham wusste nicht genau, wohin – aber er vertraute Gott und ging los.', 'God said to Abraham, “Leave your country and go to the land I will show you.” Abraham did not know exactly where – but he trusted God and set off.', 'Бог сказав Авраамові: «Вийди зі своєї землі до краю, який Я тобі покажу». Авраам не знав точно куди, але повірив Богові й вирушив у дорогу.') },
+      { s: '👴👵', t: L('Abraham und seine Frau Sara waren schon alt und hatten keine Kinder. Das machte sie traurig.', 'Abraham and his wife Sarah were already old and had no children. That made them sad.', 'Авраам і його дружина Сарра були вже старі й не мали дітей. Це їх засмучувало.') },
+      { s: '🌌⭐', bg: 'dark', t: L('Eines Nachts sagte Gott: „Schau zum Himmel und zähle die Sterne, wenn du kannst! So viele Nachkommen wirst du haben.“ Und Abraham glaubte Gott.', 'One night God said, “Look up at the sky and count the stars, if you can! That is how many descendants you will have.” And Abraham believed God.', 'Однієї ночі Бог сказав: «Поглянь на небо й полічи зорі, якщо зможеш! Стільки нащадків буде в тебе». І Авраам повірив Богові.') },
+      { s: '⛺😄', t: L('Drei Gäste besuchten Abraham und sagten: „Nächstes Jahr bekommt Sara einen Sohn.“ Sara lachte – sie war doch schon so alt!', 'Three visitors came to Abraham and said, “Next year Sarah will have a son.” Sarah laughed – she was so old!', 'До Авраама прийшли троє гостей і сказали: «Наступного року Сарра народить сина». Сарра засміялася — адже вона була вже така стара!') },
+      { s: '👶', bg: 'sky', t: L('Aber Gott hielt sein Wort: Sara bekam einen Sohn. Sie nannten ihn Isaak – das heißt „er lacht“.', 'But God kept His word: Sarah had a son. They named him Isaac – which means “he laughs”.', 'Але Бог дотримав слова: Сарра народила сина. Його назвали Ісаак — це означає «він сміється».') },
+    ],
+    takeaway: L('Bei Gott ist nichts unmöglich. Abraham vertraute ihm, auch als er den Weg noch nicht kannte.', 'Nothing is impossible with God. Abraham trusted Him even when he didn’t know the way yet.', 'Для Бога немає нічого неможливого. Авраам довіряв Йому, навіть коли ще не знав дороги.'),
+    quiz: [
+      { type: 'choice', q: L('Was sollte Abraham zählen?', 'What was Abraham asked to count?', 'Що Бог запропонував Авраамові полічити?'),
+        o: [L('Die Sterne', 'The stars', 'Зорі'), L('Die Schafe', 'The sheep', 'Овець'), L('Die Bäume', 'The trees', 'Дерева')], c: 0,
+        h: L('Man sieht sie nachts am Himmel.', 'You can see them in the sky at night.', 'Їх видно вночі на небі.') },
+      { type: 'tf', q: L('Abraham wusste genau, wohin seine Reise geht.', 'Abraham knew exactly where his journey would lead.', 'Авраам точно знав, куди веде його дорога.'), a: false,
+        h: L('Er ging los, ohne den Weg zu kennen – er vertraute Gott.', 'He set off without knowing the way – he trusted God.', 'Він вирушив, не знаючи дороги, — він довіряв Богові.') },
+      { type: 'choice', q: L('Warum lachte Sara?', 'Why did Sarah laugh?', 'Чому Сарра засміялася?'),
+        o: [L('Weil sie schon sehr alt war', 'Because she was very old', 'Бо була вже дуже стара'), L('Weil ein Gast einen Witz erzählte', 'Because a visitor told a joke', 'Бо гість розповів жарт'), L('Weil sie Sterne zählte', 'Because she was counting stars', 'Бо рахувала зорі')], c: 0,
+        h: L('Kann man in ihrem Alter noch ein Baby bekommen?', 'Can someone her age still have a baby?', 'Чи можна в такому віці ще народити дитину?') },
+      { type: 'choice', q: L('Wie hieß Abrahams Sohn?', 'What was the name of Abraham’s son?', 'Як звали сина Авраама?'),
+        o: [L('Isaak', 'Isaac', 'Ісаак'), L('Josef', 'Joseph', 'Йосип'), L('David', 'David', 'Давид')], c: 0,
+        h: L('Der Name bedeutet „er lacht“.', 'The name means “he laughs”.', 'Це ім’я означає «він сміється».') },
+    ] },
+  { id: 'l4', icon: '🧥', title: L('Josef und seine Brüder', 'Joseph and His Brothers', 'Йосип і його брати'), ref: L('1. Mose 37–50', 'Genesis 37–50', 'Буття 37–50'), full: true,
+    teaser: L('Der bunte Mantel, der Verrat – und am Ende Vergebung.', 'The colourful coat, the betrayal – and in the end forgiveness.', 'Барвистий одяг, зрада — і зрештою прощення.'),
+    intro: L('Hast du Geschwister? Josef hatte elf Brüder – und das war nicht immer leicht!', 'Do you have brothers or sisters? Joseph had eleven brothers – and that wasn’t always easy!', 'У тебе є брати чи сестри? У Йосипа було одинадцять братів — і це було не завжди легко!'),
+    slides: [
+      { s: '🧥🌈', t: L('Jakob hatte zwölf Söhne. Josef liebte er besonders und schenkte ihm einen prächtigen bunten Mantel. Die Brüder wurden neidisch.', 'Jacob had twelve sons. He loved Joseph especially and gave him a splendid colourful coat. The brothers became jealous.', 'Яків мав дванадцять синів. Йосипа він любив найбільше і подарував йому гарний різнобарвний одяг. Брати почали заздрити.') },
+      { s: '🌾☀️🌙', bg: 'sky', t: L('Josef träumte, dass sich die Garben seiner Brüder – und sogar Sonne, Mond und Sterne – vor ihm verneigten. Da wurden die Brüder noch wütender.', 'Joseph dreamed that his brothers’ sheaves of grain – and even the sun, moon and stars – bowed down to him. That made his brothers even angrier.', 'Йосипові снилося, що снопи його братів — і навіть сонце, місяць і зорі — кланяються йому. Від цього брати розлютилися ще більше.') },
+      { s: '🕳️🐪', bg: 'dark', t: L('Die Brüder warfen Josef in einen leeren Brunnen und verkauften ihn an Händler. So kam Josef als Sklave nach Ägypten.', 'The brothers threw Joseph into an empty well and sold him to traders. So Joseph came to Egypt as a slave.', 'Брати кинули Йосипа в порожню яму й продали купцям. Так Йосип потрапив до Єгипту як раб.') },
+      { s: '👑🐄', t: L('Gott war mit Josef. Er half ihm, die Träume des Pharao zu deuten: Sieben gute Jahre kommen, danach sieben Hungerjahre. Der Pharao machte Josef zum mächtigsten Mann nach sich selbst.', 'God was with Joseph. He helped him explain Pharaoh’s dreams: seven good years would come, then seven years of hunger. Pharaoh made Joseph the most powerful man after himself.', 'Бог був із Йосипом. Він допоміг йому витлумачити сни фараона: прийдуть сім добрих років, а потім сім голодних. Фараон зробив Йосипа наймогутнішою людиною після себе.') },
+      { s: '🌾🏛️', t: L('In den guten Jahren ließ Josef Korn sammeln. Als der Hunger kam, kamen auch seine Brüder nach Ägypten, um Essen zu kaufen. Sie erkannten ihn nicht.', 'In the good years Joseph had grain stored. When the hunger came, his brothers also came to Egypt to buy food. They did not recognise him.', 'У добрі роки Йосип наказав збирати зерно. Коли настав голод, його брати теж прийшли до Єгипту купити їжі. Вони його не впізнали.') },
+      { s: '🤗', bg: 'sky', t: L('Josef sagte: „Ich bin Josef, euer Bruder!“ Er vergab ihnen: „Ihr wolltet mir Böses tun, aber Gott hat es zum Guten gewendet.“', 'Joseph said, “I am Joseph, your brother!” He forgave them: “You meant to harm me, but God turned it into good.”', 'Йосип сказав: «Я — Йосип, ваш брат!» Він простив їм: «Ви задумали мені зло, а Бог обернув це на добро».') },
+    ],
+    takeaway: L('Vergeben ist stark. Gott kann sogar aus Schlimmem etwas Gutes machen.', 'Forgiving is strong. God can make something good even out of bad things.', 'Прощати — це сила. Бог може навіть із поганого зробити добре.'),
+    quiz: [
+      { type: 'choice', q: L('Was schenkte Jakob seinem Sohn Josef?', 'What did Jacob give his son Joseph?', 'Що Яків подарував своєму синові Йосипу?'),
+        o: [L('Einen bunten Mantel', 'A colourful coat', 'Різнобарвний одяг'), L('Ein Pferd', 'A horse', 'Коня'), L('Eine Krone', 'A crown', 'Корону')], c: 0,
+        h: L('Etwas zum Anziehen – mit vielen Farben.', 'Something to wear – with many colours.', 'Щось, що можна вдягнути, — у багатьох кольорах.') },
+      { type: 'order', q: L('Bringe Josefs Geschichte in die richtige Reihenfolge!', 'Put Joseph’s story in the right order!', 'Розстав історію Йосипа в правильному порядку!'),
+        items: [L('🧥 Der bunte Mantel', '🧥 The colourful coat', '🧥 Різнобарвний одяг'), L('🕳️ Im Brunnen', '🕳️ In the well', '🕳️ У ямі'), L('👑 Helfer des Pharao', '👑 Pharaoh’s helper', '👑 Помічник фараона'), L('🤗 Versöhnung', '🤗 Making peace', '🤗 Примирення')] },
+      { type: 'choice', q: L('Was bedeuteten die Träume des Pharao?', 'What did Pharaoh’s dreams mean?', 'Що означали сни фараона?'),
+        o: [L('7 gute Jahre und 7 Hungerjahre', '7 good years and 7 years of hunger', '7 добрих і 7 голодних років'), L('Ein großes Fest', 'A big party', 'Велике свято'), L('Einen neuen König', 'A new king', 'Нового царя')], c: 0,
+        h: L('Josef ließ deshalb Korn sammeln.', 'That’s why Joseph had grain stored.', 'Тому Йосип і наказав збирати зерно.') },
+      { type: 'tf', q: L('Josef bestrafte seine Brüder, als sie nach Ägypten kamen.', 'Joseph punished his brothers when they came to Egypt.', 'Йосип покарав своїх братів, коли вони прийшли до Єгипту.'), a: false,
+        h: L('Erinnere dich: „Gott hat es zum Guten gewendet.“', 'Remember: “God turned it into good.”', 'Пригадай: «Бог обернув це на добро».') },
+    ] },
+  { id: 'l5', icon: '🌊', title: L('Mose und der Auszug', 'Moses and the Exodus', 'Мойсей і вихід з Єгипту'), ref: L('2. Mose 1–20', 'Exodus 1–20', 'Вихід 1–20'), full: true,
+    teaser: L('Gott führt sein Volk aus Ägypten und durch das Meer.', 'God leads His people out of Egypt and through the sea.', 'Бог виводить Свій народ з Єгипту й веде крізь море.'),
+    intro: L('Jetzt geht es nach Ägypten – zu Pyramiden, einem mächtigen König und einem Weg mitten durchs Meer!', 'Now we go to Egypt – to pyramids, a mighty king and a path right through the sea!', 'Тепер вирушаємо до Єгипту — до пірамід, могутнього царя і стежки просто крізь море!'),
+    slides: [
+      { s: '🧺🌿', t: L('Das Volk Israel lebte als Sklaven in Ägypten. Eine Mutter versteckte ihr Baby in einem Körbchen im Schilf am Nil. Die Tochter des Pharao fand es und nannte es Mose.', 'The people of Israel lived as slaves in Egypt. A mother hid her baby in a basket among the reeds of the Nile. Pharaoh’s daughter found him and named him Moses.', 'Народ Ізраїлю жив у Єгипті як раби. Одна мати сховала своє немовля в кошику в очереті на Нілі. Дочка фараона знайшла його й назвала Мойсеєм.') },
+      { s: '🔥🌳', t: L('Als Mose erwachsen war, sah er einen Dornbusch, der brannte, aber nicht verbrannte. Daraus sprach Gott: „Führe mein Volk aus Ägypten!“', 'When Moses was grown up, he saw a bush that was burning but did not burn up. From it God spoke: “Lead my people out of Egypt!”', 'Коли Мойсей виріс, він побачив кущ, що горів, але не згорав. З нього Бог промовив: «Виведи Мій народ з Єгипту!»') },
+      { s: '👑🐸', t: L('Mose sagte zum Pharao: „So spricht Gott: Lass mein Volk ziehen!“ Doch der Pharao wollte nicht. Da schickte Gott zehn Plagen – zum Beispiel Frösche überall!', 'Moses said to Pharaoh, “This is what God says: Let my people go!” But Pharaoh refused. So God sent ten plagues – frogs everywhere, for example!', 'Мойсей сказав фараонові: «Так говорить Господь: Відпусти Мій народ!» Та фараон не хотів. Тоді Бог послав десять кар — наприклад, жаби були всюди!') },
+      { s: '🌊🚶', bg: 'sky', t: L('Endlich durfte das Volk gehen. Aber der Pharao jagte ihnen mit Streitwagen nach. Vor ihnen lag das Meer! Mose streckte seinen Stab aus – und Gott teilte das Wasser.', 'At last the people could leave. But Pharaoh chased them with chariots. In front of them was the sea! Moses stretched out his staff – and God parted the water.', 'Нарешті народові дозволили піти. Але фараон погнався за ними на колісницях. Попереду було море! Мойсей простягнув свою палицю — і Бог розділив воду.') },
+      { s: '🙌🎶', bg: 'sky', t: L('Das Volk ging trocken mitten durch das Meer. Auf der anderen Seite sangen und tanzten sie: Gott hat uns gerettet!', 'The people walked on dry ground right through the sea. On the other side they sang and danced: God has saved us!', 'Народ пройшов посеред моря по сухому. На іншому березі всі співали й танцювали: Бог нас урятував!') },
+      { s: '⛰️📜', t: L('Am Berg Sinai gab Gott Mose die Zehn Gebote – gute Regeln für ein Leben mit Gott und miteinander.', 'At Mount Sinai God gave Moses the Ten Commandments – good rules for living with God and with each other.', 'На горі Синай Бог дав Мойсеєві Десять заповідей — добрі правила для життя з Богом і одне з одним.') },
+    ],
+    takeaway: L('Gott sieht, wenn Menschen leiden, und er befreit sie. Er hat einen Weg, auch wenn wir keinen sehen.', 'God sees when people suffer, and He sets them free. He has a way even when we can’t see one.', 'Бог бачить, коли люди страждають, і визволяє їх. У Нього є вихід, навіть коли ми його не бачимо.'),
+    quiz: [
+      { type: 'choice', q: L('Wo wurde das Baby Mose versteckt?', 'Where was baby Moses hidden?', 'Де сховали немовля Мойсея?'),
+        o: [L('In einem Körbchen im Schilf', 'In a basket among the reeds', 'У кошику в очереті'), L('In einer Pyramide', 'In a pyramid', 'У піраміді'), L('Auf einem Schiff', 'On a ship', 'На кораблі')], c: 0,
+        h: L('Am Fluss Nil …', 'By the river Nile …', 'На річці Ніл …') },
+      { type: 'choice', q: L('Wie sprach Gott zu Mose?', 'How did God speak to Moses?', 'Як Бог заговорив до Мойсея?'),
+        o: [L('Aus einem brennenden Dornbusch', 'From a burning bush', 'З палаючого куща'), L('Durch einen Brief', 'Through a letter', 'Через лист'), L('Aus einem Brunnen', 'From a well', 'З криниці')], c: 0,
+        h: L('Er brannte, aber verbrannte nicht.', 'It burned but did not burn up.', 'Він горів, але не згорав.') },
+      { type: 'tf', q: L('Gott teilte das Meer, und das Volk ging trocken hindurch.', 'God parted the sea, and the people walked through on dry ground.', 'Бог розділив море, і народ пройшов по сухому.'), a: true,
+        h: L('Mose streckte seinen Stab aus …', 'Moses stretched out his staff …', 'Мойсей простягнув свою палицю …') },
+      { type: 'choice', q: L('Was gab Gott Mose am Berg Sinai?', 'What did God give Moses at Mount Sinai?', 'Що Бог дав Мойсеєві на горі Синай?'),
+        o: [L('Die Zehn Gebote', 'The Ten Commandments', 'Десять заповідей'), L('Eine Krone', 'A crown', 'Корону'), L('Einen Schatz', 'A treasure', 'Скарб')], c: 0,
+        h: L('Gute Regeln für das Leben …', 'Good rules for life …', 'Добрі правила для життя …') },
+    ] },
+  { id: 'l6', icon: '🪨', title: L('David und Goliat', 'David and Goliath', 'Давид і Голіят'), ref: L('1. Samuel 16–17', '1 Samuel 16–17', '1 Самуїла 16–17'), full: true,
+    teaser: L('Ein kleiner Hirte, ein großer Riese – und großer Mut.', 'A small shepherd, a huge giant – and great courage.', 'Малий пастух, величезний велетень — і велика відвага.'),
+    intro: L('Hattest du schon mal Angst vor etwas ganz Großem? Dann hör gut zu!', 'Have you ever been afraid of something really big? Then listen closely!', 'Ти колись боявся чогось дуже великого? Тоді слухай уважно!'),
+    slides: [
+      { s: '🐑🎵', t: L('David war der jüngste Sohn von Isai. Er hütete Schafe, spielte Harfe und vertraute Gott.', 'David was the youngest son of Jesse. He looked after sheep, played the harp and trusted God.', 'Давид був наймолодшим сином Єссея. Він пас овець, грав на арфі й довіряв Богові.') },
+      { s: '🛡️⚔️', t: L('Israel kämpfte gegen die Philister. Bei ihnen war ein Riese: Goliat. Jeden Tag rief er: „Wer traut sich, gegen mich zu kämpfen?“ Alle Soldaten hatten Angst.', 'Israel was fighting the Philistines. They had a giant: Goliath. Every day he shouted, “Who dares to fight me?” All the soldiers were afraid.', 'Ізраїль воював із филистимлянами. У них був велетень — Голіят. Щодня він кричав: «Хто насмілиться битися зі мною?» Усі воїни боялися.') },
+      { s: '🙋‍♂️🦁', t: L('David sagte: „Ich kämpfe! Gott hat mich vor Löwen und Bären beschützt. Er wird mich auch jetzt beschützen.“', 'David said, “I will fight! God protected me from lions and bears. He will protect me now too.”', 'Давид сказав: «Я буду битися! Бог беріг мене від лева й ведмедя. Він збереже мене й тепер».') },
+      { s: '🪨🪨', t: L('König Saul gab David seine Rüstung, aber sie war viel zu schwer. David nahm nur seinen Hirtenstab, seine Schleuder und fünf glatte Steine aus dem Bach.', 'King Saul gave David his armour, but it was far too heavy. David took only his shepherd’s staff, his sling and five smooth stones from the stream.', 'Цар Саул дав Давидові свою зброю, але вона була заважка. Давид узяв лише пастуший посох, пращу й п’ять гладеньких каменів із потоку.') },
+      { s: '🎯', bg: 'sky', t: L('Goliat lachte über den Jungen. David rief: „Ich komme im Namen Gottes!“ Er schleuderte einen Stein – und der Riese fiel um.', 'Goliath laughed at the boy. David called out, “I come in the name of God!” He slung a stone – and the giant fell down.', 'Голіят посміявся з хлопця. Давид вигукнув: «Я йду в ім’я Господа!» Він метнув камінь із пращі — і велетень упав.') },
+      { s: '👑🎶', t: L('Später wurde David König von Israel. Er schrieb viele Lieder für Gott – die Psalmen.', 'Later David became king of Israel. He wrote many songs for God – the Psalms.', 'Згодом Давид став царем Ізраїлю. Він склав багато пісень для Бога — псалми.') },
+    ],
+    takeaway: L('Mut heißt nicht, keine Angst zu haben – sondern Gott zu vertrauen. Auch Kleine können Großes schaffen.', 'Courage doesn’t mean having no fear – it means trusting God. Little ones can do great things too.', 'Сміливість — це не відсутність страху, а довіра Богові. І малі можуть зробити велике.'),
+    quiz: [
+      { type: 'choice', q: L('Was machte David, bevor er gegen Goliat kämpfte?', 'What did David do before he fought Goliath?', 'Чим займався Давид до бою з Голіятом?'),
+        o: [L('Er hütete Schafe', 'He looked after sheep', 'Пас овець'), L('Er war Soldat', 'He was a soldier', 'Був воїном'), L('Er fing Fische', 'He caught fish', 'Ловив рибу')], c: 0,
+        h: L('Er war ein Hirte.', 'He was a shepherd.', 'Він був пастухом.') },
+      { type: 'choice', q: L('Wie viele Steine nahm David aus dem Bach?', 'How many stones did David take from the stream?', 'Скільки каменів Давид узяв із потоку?'),
+        o: [L('Fünf', 'Five', 'П’ять'), L('Einen', 'One', 'Один'), L('Zwölf', 'Twelve', 'Дванадцять')], c: 0,
+        h: L('So viele, wie du Finger an einer Hand hast.', 'As many as the fingers on one hand.', 'Стільки, скільки пальців на одній руці.') },
+      { type: 'tf', q: L('David trug im Kampf die schwere Rüstung von König Saul.', 'David wore King Saul’s heavy armour in the fight.', 'Давид бився у важкій зброї царя Саула.'), a: false,
+        h: L('Sie war viel zu schwer für ihn …', 'It was far too heavy for him …', 'Вона була для нього заважка …') },
+      { type: 'choice', q: L('Was wurde David später?', 'What did David become later?', 'Ким згодом став Давид?'),
+        o: [L('König von Israel', 'King of Israel', 'Царем Ізраїлю'), L('Pharao', 'Pharaoh', 'Фараоном'), L('Ein Riese', 'A giant', 'Велетнем')], c: 0,
+        h: L('Er trug eine Krone und schrieb Psalmen.', 'He wore a crown and wrote psalms.', 'Він носив корону й складав псалми.') },
+    ] },
+  { id: 'l7', icon: '🐋', title: L('Jona und der große Fisch', 'Jonah and the Big Fish', 'Йона і велика риба'), ref: L('Jona 1–4', 'Jonah 1–4', 'Йона 1–4'), full: true,
+    teaser: L('Jona läuft vor Gott weg – und lernt etwas über Gnade.', 'Jonah runs away from God – and learns about mercy.', 'Йона тікає від Бога — і дізнається про милосердя.'),
+    intro: L('Kann man vor Gott weglaufen? Jona hat es versucht …', 'Can you run away from God? Jonah tried …', 'Чи можна втекти від Бога? Йона спробував …'),
+    slides: [
+      { s: '🏙️', t: L('Gott sagte zu Jona: „Geh nach Ninive, in die große Stadt, und sag den Menschen, dass sie mit dem Bösen aufhören sollen.“', 'God said to Jonah, “Go to Nineveh, the great city, and tell the people to stop doing evil.”', 'Бог сказав Йоні: «Іди до Ніневії, великого міста, і скажи людям, щоб вони покинули зло».') },
+      { s: '⛵🏃', bg: 'sky', t: L('Aber Jona wollte nicht. Er stieg auf ein Schiff, das in die ganz andere Richtung fuhr.', 'But Jonah didn’t want to. He got on a ship sailing the opposite way.', 'Але Йона не хотів. Він сів на корабель, що плив у протилежний бік.') },
+      { s: '🌊⛈️', bg: 'dark', t: L('Da kam ein gewaltiger Sturm. Jona wusste: „Das ist wegen mir.“ Er sagte: „Werft mich ins Meer!“ Die Seeleute taten es – und das Meer wurde ruhig.', 'Then a terrible storm came. Jonah knew, “This is because of me.” He said, “Throw me into the sea!” The sailors did – and the sea became calm.', 'Тоді знялася страшна буря. Йона зрозумів: «Це через мене». Він сказав: «Киньте мене в море!» Моряки так і зробили — і море затихло.') },
+      { s: '🐋🙏', bg: 'sky', t: L('Gott schickte einen großen Fisch, der Jona verschluckte. Drei Tage und drei Nächte war Jona im Bauch des Fisches – und er betete zu Gott.', 'God sent a big fish that swallowed Jonah. Jonah was inside the fish for three days and three nights – and he prayed to God.', 'Бог послав велику рибу, і вона проковтнула Йону. Три дні й три ночі Йона був у череві риби — і молився Богові.') },
+      { s: '🏖️', bg: 'sky', t: L('Dann spuckte der Fisch Jona an Land. Gott sagte noch einmal: „Geh nach Ninive!“ Diesmal ging Jona.', 'Then the fish spat Jonah out onto dry land. God said again, “Go to Nineveh!” This time Jonah went.', 'Тоді риба викинула Йону на суходіл. Бог знову сказав: «Іди до Ніневії!» Цього разу Йона пішов.') },
+      { s: '🏙️💛', t: L('Die Menschen in Ninive hörten zu, bereuten und hörten mit dem Bösen auf. Und Gott hatte Erbarmen mit der ganzen Stadt.', 'The people of Nineveh listened, were sorry and stopped doing evil. And God had mercy on the whole city.', 'Мешканці Ніневії послухали, покаялися й покинули зло. І Бог змилувався над усім містом.') },
+    ],
+    takeaway: L('Gott gibt eine zweite Chance – Jona und den Menschen in Ninive. Seine Gnade ist für alle da.', 'God gives second chances – to Jonah and to the people of Nineveh. His mercy is for everyone.', 'Бог дає другий шанс — і Йоні, і мешканцям Ніневії. Його милосердя — для всіх.'),
+    quiz: [
+      { type: 'choice', q: L('Wohin sollte Jona gehen?', 'Where was Jonah supposed to go?', 'Куди Бог послав Йону?'),
+        o: [L('Nach Ninive', 'To Nineveh', 'До Ніневії'), L('Nach Ägypten', 'To Egypt', 'До Єгипту'), L('Nach Betlehem', 'To Bethlehem', 'До Вифлеєму')], c: 0,
+        h: L('Eine große Stadt, deren Name mit N beginnt.', 'A great city whose name starts with N.', 'Велике місто, назва якого починається на Н.') },
+      { type: 'order', q: L('Was geschah zuerst? Bringe es in die richtige Reihenfolge!', 'What happened first? Put it in the right order!', 'Що сталося спочатку? Розстав у правильному порядку!'),
+        items: [L('⛵ Jona flieht', '⛵ Jonah runs away', '⛵ Йона тікає'), L('⛈️ Der Sturm', '⛈️ The storm', '⛈️ Буря'), L('🐋 Im Fisch', '🐋 Inside the fish', '🐋 У рибі'), L('🏙️ In Ninive', '🏙️ In Nineveh', '🏙️ У Ніневії')] },
+      { type: 'choice', q: L('Wie lange war Jona im Bauch des Fisches?', 'How long was Jonah inside the fish?', 'Скільки часу Йона був у череві риби?'),
+        o: [L('3 Tage und 3 Nächte', '3 days and 3 nights', '3 дні й 3 ночі'), L('40 Tage', '40 days', '40 днів'), L('Eine Stunde', 'One hour', 'Одну годину')], c: 0,
+        h: L('Eine kleine Zahl – zweimal dieselbe.', 'A small number – the same one twice.', 'Невелике число — і двічі те саме.') },
+      { type: 'tf', q: L('Gott hatte Erbarmen mit den Menschen in Ninive.', 'God had mercy on the people of Nineveh.', 'Бог змилувався над мешканцями Ніневії.'), a: true,
+        h: L('Sie hörten mit dem Bösen auf …', 'They stopped doing evil …', 'Вони покинули зло …') },
+    ] },
+  { id: 'l8', icon: '✨', nt: true, title: L('Jesus wird geboren', 'The Birth of Jesus', 'Народження Ісуса'), ref: L('Lukas 1–2; Matthäus 2', 'Luke 1–2; Matthew 2', 'Лука 1–2; Матвій 2'), full: true,
+    teaser: L('Ein Stall in Betlehem, Hirten, Engel und ein Stern.', 'A stable in Bethlehem, shepherds, angels and a star.', 'Ясла у Вифлеємі, пастухи, ангели й зоря.'),
+    intro: L('Jetzt beginnt das Neue Testament – mit dem größten Geschenk, das Gott versprochen hat!', 'Now the New Testament begins – with the greatest gift God had promised!', 'Тепер починається Новий Завіт — з найбільшого подарунка, який обіцяв Бог!'),
+    slides: [
+      { s: '👼', bg: 'sky', t: L('Der Engel Gabriel kam zu Maria in Nazaret und sagte: „Du wirst einen Sohn bekommen. Du sollst ihn Jesus nennen. Er wird Sohn Gottes genannt werden.“', 'The angel Gabriel came to Mary in Nazareth and said, “You will have a son. You shall name him Jesus. He will be called the Son of God.”', 'Ангел Гавриїл прийшов до Марії в Назарет і сказав: «У тебе народиться Син. Назви Його Ісус. Він буде названий Сином Божим».') },
+      { s: '🫏🌙', bg: 'dark', t: L('Maria und Josef mussten nach Betlehem reisen. Dort gab es für sie keinen Platz mehr in der Herberge.', 'Mary and Joseph had to travel to Bethlehem. There was no room for them at the inn.', 'Марія та Йосип мусили вирушити до Вифлеєму. Там для них не знайшлося місця в заїзді.') },
+      { s: '👶🌾', t: L('So wurde Jesus bei den Tieren geboren. Maria wickelte ihn in Windeln und legte ihn in eine Futterkrippe.', 'So Jesus was born among the animals. Mary wrapped Him in cloths and laid Him in a manger.', 'Тож Ісус народився серед тварин. Марія сповила Його й поклала в ясла.') },
+      { s: '🐑✨', bg: 'dark', t: L('Auf dem Feld hüteten Hirten ihre Schafe. Plötzlich stand ein leuchtender Engel da: „Fürchtet euch nicht! Heute ist euch der Retter geboren!“ Die Hirten liefen los und fanden das Kind.', 'Shepherds were watching their sheep in the field. Suddenly a shining angel appeared: “Do not be afraid! Today your Saviour has been born!” The shepherds hurried off and found the child.', 'У полі пастухи пильнували овець. Раптом з’явився ангел, увесь у світлі: «Не бійтеся! Сьогодні народився вам Спаситель!» Пастухи поспішили й знайшли Дитятко.') },
+      { s: '⭐🐪', bg: 'dark', t: L('Weise aus dem Osten folgten einem besonderen Stern. Sie fanden Jesus und schenkten ihm Gold, Weihrauch und Myrrhe.', 'Wise men from the East followed a special star. They found Jesus and gave Him gold, frankincense and myrrh.', 'Мудреці зі Сходу йшли за особливою зорею. Вони знайшли Ісуса й подарували Йому золото, ладан і смирну.') },
+      { s: '🎄💛', bg: 'sky', t: L('Gott hat sein Versprechen gehalten: Der Retter ist da! Darum feiern wir Weihnachten.', 'God kept His promise: the Saviour is here! That is why we celebrate Christmas.', 'Бог дотримав обіцянки: Спаситель прийшов! Тому ми святкуємо Різдво.') },
+    ],
+    takeaway: L('Jesus ist Gottes größtes Geschenk – für alle Menschen: für Hirten und Weise, und auch für dich.', 'Jesus is God’s greatest gift – for everyone: for shepherds and wise men, and for you too.', 'Ісус — найбільший Божий дар для всіх людей: для пастухів і мудреців, і для тебе теж.'),
+    quiz: [
+      { type: 'choice', q: L('Wo wurde Jesus geboren?', 'Where was Jesus born?', 'Де народився Ісус?'),
+        o: [L('In Betlehem', 'In Bethlehem', 'У Вифлеємі'), L('In Ninive', 'In Nineveh', 'У Ніневії'), L('In Ägypten', 'In Egypt', 'У Єгипті')], c: 0,
+        h: L('Maria und Josef mussten dorthin reisen.', 'Mary and Joseph had to travel there.', 'Марія та Йосип мусили туди вирушити.') },
+      { type: 'choice', q: L('Wohin legte Maria das Baby Jesus?', 'Where did Mary lay baby Jesus?', 'Куди Марія поклала немовля Ісуса?'),
+        o: [L('In eine Futterkrippe', 'In a manger', 'У ясла'), L('In ein goldenes Bett', 'In a golden bed', 'У золоте ліжко'), L('In ein Körbchen im Schilf', 'In a basket in the reeds', 'У кошик в очереті')], c: 0,
+        h: L('Daraus fressen sonst die Tiere.', 'Animals usually eat from it.', 'Звідти зазвичай їдять тварини.') },
+      { type: 'order', q: L('Bringe die Weihnachtsgeschichte in die richtige Reihenfolge!', 'Put the Christmas story in the right order!', 'Розстав різдвяну історію в правильному порядку!'),
+        items: [L('👼 Engel bei Maria', '👼 Angel visits Mary', '👼 Ангел у Марії'), L('🫏 Reise nach Betlehem', '🫏 Trip to Bethlehem', '🫏 Дорога до Вифлеєму'), L('👶 Jesus wird geboren', '👶 Jesus is born', '👶 Ісус народився'), L('⭐ Die Weisen kommen', '⭐ The wise men come', '⭐ Приходять мудреці')] },
+      { type: 'tf', q: L('Die Hirten hatten Angst und blieben lieber auf dem Feld.', 'The shepherds were scared and stayed in the field.', 'Пастухи злякалися й залишилися в полі.'), a: false,
+        h: L('Der Engel sagte: „Fürchtet euch nicht!“ – und sie liefen los.', 'The angel said, “Do not be afraid!” – and they hurried off.', 'Ангел сказав: «Не бійтеся!» — і вони поспішили.') },
+    ] },
+  { id: 'l9', icon: '🐑', nt: true, title: L('Jesus erzählt Gleichnisse', 'Jesus Tells Parables', 'Ісус розповідає притчі'), ref: L('Lukas 10; 15', 'Luke 10; 15', 'Лука 10; 15'), full: true,
+    teaser: L('Das verlorene Schaf und der barmherzige Samariter.', 'The lost sheep and the good Samaritan.', 'Загублена вівця і милосердний самарянин.'),
+    intro: L('Jesus erzählte gern Geschichten mit einer versteckten Botschaft. Man nennt sie Gleichnisse.', 'Jesus loved telling stories with a hidden message. They are called parables.', 'Ісус любив розповідати історії з прихованим змістом. Їх називають притчами.'),
+    slides: [
+      { s: '👥💬', t: L('Viele Menschen kamen zu Jesus, Große und Kleine. Er erzählte ihnen Geschichten aus dem Alltag, damit sie verstehen, wie Gott ist.', 'Many people came to Jesus, grown-ups and children. He told them stories from everyday life so they could understand what God is like.', 'До Ісуса приходило багато людей — дорослі й діти. Він розповідав їм історії з повсякденного життя, щоб вони зрозуміли, який Бог.') },
+      { s: '🐑🐑🐑', t: L('Ein Hirte hatte 100 Schafe. Eines Tages fehlte eines! Er ließ die 99 zurück und suchte das eine verlorene Schaf, bis er es fand.', 'A shepherd had 100 sheep. One day one was missing! He left the 99 and searched for the one lost sheep until he found it.', 'Пастух мав 100 овець. Одного дня однієї не стало! Він залишив дев’яносто дев’ять і шукав загублену вівцю, доки не знайшов.') },
+      { s: '🐑❤️', bg: 'sky', t: L('Voller Freude trug er es auf den Schultern nach Hause und feierte mit seinen Freunden. Jesus sagte: So freut sich Gott über jeden, der zu ihm zurückkommt.', 'Full of joy he carried it home on his shoulders and celebrated with his friends. Jesus said: that is how God rejoices over everyone who comes back to Him.', 'Радісно він ніс її додому на плечах і святкував із друзями. Ісус сказав: так радіє Бог за кожного, хто повертається до Нього.') },
+      { s: '🛣️🤕', bg: 'dark', t: L('Eine andere Geschichte: Ein Mann wurde auf dem Weg überfallen und lag verletzt da. Ein Priester kam vorbei – und ging weiter. Ein Levit kam vorbei – und ging auch weiter.', 'Another story: a man was attacked on the road and lay there hurt. A priest came by – and walked on. A Levite came by – and walked on too.', 'Інша історія: на чоловіка в дорозі напали розбійники, і він лежав поранений. Ішов повз священник — і пройшов далі. Ішов левит — і теж пройшов далі.') },
+      { s: '🫏🩹', t: L('Dann kam ein Mann aus Samarien – einer, den viele nicht mochten. Er verband die Wunden, brachte den Mann in eine Herberge und bezahlte für ihn.', 'Then a man from Samaria came – someone many people didn’t like. He bandaged the wounds, took the man to an inn and paid for him.', 'Потім ішов самарянин — той, кого багато хто не любив. Він перев’язав рани, відвіз чоловіка до заїзду й заплатив за нього.') },
+      { s: '🤝', bg: 'sky', t: L('Jesus fragte: „Wer war der Nächste für den Verletzten?“ – „Der, der ihm geholfen hat.“ Da sagte Jesus: „Geh und mach es genauso!“', 'Jesus asked, “Who was a neighbour to the hurt man?” – “The one who helped him.” Then Jesus said, “Go and do the same!”', 'Ісус запитав: «Хто був ближнім для пораненого?» — «Той, хто йому допоміг». Тоді Ісус сказав: «Іди й ти роби так само!»') },
+    ],
+    takeaway: L('Für Gott ist jeder wichtig – auch der eine, der verloren ist. Und wir sollen jedem helfen, der Hilfe braucht.', 'Everyone matters to God – even the one who is lost. And we should help anyone who needs help.', 'Для Бога важливий кожен — навіть той один, що загубився. А ми маємо допомагати кожному, хто потребує допомоги.'),
+    quiz: [
+      { type: 'choice', q: L('Wie nennt man die Geschichten, die Jesus erzählte?', 'What are the stories Jesus told called?', 'Як називають історії, які розповідав Ісус?'),
+        o: [L('Gleichnisse', 'Parables', 'Притчі'), L('Psalmen', 'Psalms', 'Псалми'), L('Gebote', 'Commandments', 'Заповіді')], c: 0,
+        h: L('Geschichten mit einer versteckten Botschaft …', 'Stories with a hidden message …', 'Історії з прихованим змістом …') },
+      { type: 'choice', q: L('Wie viele Schafe hatte der Hirte?', 'How many sheep did the shepherd have?', 'Скільки овець мав пастух?'),
+        o: [L('100', '100', '100'), L('12', '12', '12'), L('5', '5', '5')], c: 0,
+        h: L('99 blieben zurück, und eines ging verloren.', '99 stayed behind and one got lost.', '99 залишилися, а одна загубилася.') },
+      { type: 'tf', q: L('Der Priester half dem verletzten Mann.', 'The priest helped the hurt man.', 'Священник допоміг пораненому.'), a: false,
+        h: L('Er kam vorbei – und ging weiter …', 'He came by – and walked on …', 'Він ішов повз — і пройшов далі …') },
+      { type: 'choice', q: L('Wer half dem Verletzten?', 'Who helped the hurt man?', 'Хто допоміг пораненому?'),
+        o: [L('Ein Mann aus Samarien', 'A man from Samaria', 'Самарянин'), L('Ein Priester', 'A priest', 'Священник'), L('Ein König', 'A king', 'Цар')], c: 0,
+        h: L('Einer, den viele nicht mochten.', 'Someone many people didn’t like.', 'Той, кого багато хто не любив.') },
+    ] },
+  { id: 'l10', icon: '🍞', nt: true, title: L('Die Wunder Jesu', 'The Miracles of Jesus', 'Чудеса Ісуса'), ref: L('Johannes 6; Markus 4', 'John 6; Mark 4', 'Іван 6; Марко 4'), full: true,
+    teaser: L('Fünf Brote und zwei Fische für 5000 Menschen.', 'Five loaves and two fish for 5,000 people.', 'П’ять хлібів і дві рибини для 5000 людей.'),
+    intro: L('Jesus tat Dinge, die kein Mensch kann. Die Bibel nennt sie Wunder.', 'Jesus did things no human can do. The Bible calls them miracles.', 'Ісус робив те, чого не може зробити жодна людина. Біблія називає це чудесами.'),
+    slides: [
+      { s: '👥⛰️', t: L('Einmal waren über 5000 Menschen bei Jesus auf einem Berg. Sie hörten ihm lange zu und bekamen großen Hunger.', 'Once more than 5,000 people were with Jesus on a mountainside. They listened to Him for a long time and got very hungry.', 'Якось понад п’ять тисяч людей зібралися біля Ісуса на горі. Вони довго слухали Його й дуже зголодніли.') },
+      { s: '👦🍞🐟', t: L('Ein Junge hatte fünf Brote und zwei Fische dabei. „Was ist das schon für so viele?“, fragten die Jünger.', 'A boy had five loaves and two fish. “What good is that for so many?” the disciples asked.', 'Один хлопчик мав п’ять хлібів і дві рибини. «Що це на таку силу людей?» — питали учні.') },
+      { s: '🙏🧺', bg: 'sky', t: L('Jesus dankte Gott und ließ das Essen verteilen. Alle aßen, bis sie satt waren – und am Ende blieben noch zwölf Körbe voller Reste übrig!', 'Jesus thanked God and had the food handed out. Everyone ate until they were full – and twelve baskets of leftovers remained!', 'Ісус подякував Богові й звелів роздати їжу. Усі наїлися досхочу — і ще залишилося дванадцять повних кошиків!') },
+      { s: '⛵⛈️', bg: 'dark', t: L('Ein anderes Mal fuhr Jesus mit seinen Jüngern über den See. Ein heftiger Sturm kam auf, die Wellen schlugen ins Boot. Die Jünger hatten große Angst – und Jesus schlief.', 'Another time Jesus was crossing the lake with His disciples. A fierce storm came up and waves crashed into the boat. The disciples were terrified – and Jesus was asleep.', 'Іншого разу Ісус плив з учнями човном через озеро. Знялася сильна буря, хвилі заливали човен. Учні дуже злякалися — а Ісус спав.') },
+      { s: '🌊😌', bg: 'sky', t: L('Sie weckten ihn. Jesus stand auf und sprach zum Wind und zum Wasser: „Schweig! Sei still!“ Sofort wurde es ganz ruhig.', 'They woke Him. Jesus stood up and said to the wind and the water, “Quiet! Be still!” At once it was completely calm.', 'Його розбудили. Ісус устав і сказав вітрові й воді: «Замовкни, перестань!» І враз настала тиша.') },
+      { s: '👁️🚶', t: L('Jesus machte auch Kranke gesund: Blinde konnten sehen und Gelähmte wieder gehen. Die Menschen staunten: Wer ist dieser Jesus?', 'Jesus also healed the sick: the blind could see and the lame could walk again. People were amazed: who is this Jesus?', 'Ісус також зцілював хворих: сліпі прозрівали, а паралізовані знову ходили. Люди дивувалися: хто ж Він такий?') },
+    ],
+    takeaway: L('Jesus hat Macht über Hunger, Sturm und Krankheit. Wenn du Angst hast, darfst du ihm vertrauen.', 'Jesus has power over hunger, storms and sickness. When you are afraid, you can trust Him.', 'Ісус має владу над голодом, бурею і хворобою. Коли тобі страшно, ти можеш Йому довіряти.'),
+    quiz: [
+      { type: 'choice', q: L('Was hatte der Junge dabei?', 'What did the boy have with him?', 'Що мав із собою хлопчик?'),
+        o: [L('5 Brote und 2 Fische', '5 loaves and 2 fish', '5 хлібів і 2 рибини'), L('Einen Korb Äpfel', 'A basket of apples', 'Кошик яблук'), L('Gar nichts', 'Nothing at all', 'Зовсім нічого')], c: 0,
+        h: L('Brot und Fisch …', 'Bread and fish …', 'Хліб і риба …') },
+      { type: 'choice', q: L('Wie viele Körbe mit Resten blieben übrig?', 'How many baskets of leftovers remained?', 'Скільки кошиків із рештками залишилося?'),
+        o: [L('12', '12', '12'), L('Keiner', 'None', 'Жодного'), L('1', '1', '1')], c: 0,
+        h: L('So viele, wie Jakob Söhne hatte.', 'As many as Jacob had sons.', 'Стільки, скільки синів мав Яків.') },
+      { type: 'tf', q: L('Als der Sturm kam, schlief Jesus im Boot.', 'When the storm came, Jesus was asleep in the boat.', 'Коли знялася буря, Ісус спав у човні.'), a: true,
+        h: L('Die Jünger mussten ihn wecken.', 'The disciples had to wake Him.', 'Учням довелося Його розбудити.') },
+      { type: 'order', q: L('Bringe das Brot-Wunder in die richtige Reihenfolge!', 'Put the bread miracle in the right order!', 'Розстав чудо з хлібами в правильному порядку!'),
+        items: [L('👥 Alle haben Hunger', '👥 Everyone is hungry', '👥 Усі голодні'), L('👦 Ein Junge gibt sein Essen', '👦 A boy gives his food', '👦 Хлопчик віддає їжу'), L('🙏 Jesus dankt Gott', '🙏 Jesus thanks God', '🙏 Ісус дякує Богові'), L('🧺 12 Körbe bleiben übrig', '🧺 12 baskets are left', '🧺 Залишилось 12 кошиків')] },
+    ] },
+  { id: 'l11', icon: '🌅', nt: true, title: L('Ostern', 'Easter', 'Великдень'), ref: L('Lukas 19–24', 'Luke 19–24', 'Лука 19–24'), full: true,
+    teaser: L('Jesus stirbt am Kreuz – und steht am dritten Tag wieder auf.', 'Jesus dies on the cross – and rises again on the third day.', 'Ісус помирає на хресті — і воскресає третього дня.'),
+    intro: L('Das ist die wichtigste Geschichte der ganzen Bibel. Sie beginnt traurig – aber sie endet mit der größten Freude!', 'This is the most important story in the whole Bible. It starts sad – but it ends with the greatest joy!', 'Ця історія — найважливіша в усій Біблії. Вона починається сумно, але закінчується найбільшою радістю!'),
+    slides: [
+      { s: '🫏🌿', t: L('Jesus ritt auf einem Esel nach Jerusalem. Die Menschen jubelten, legten Kleider und Zweige auf den Weg und riefen: „Hosianna!“', 'Jesus rode into Jerusalem on a donkey. The people cheered, spread cloaks and branches on the road and shouted, “Hosanna!”', 'Ісус в’їхав до Єрусалима на ослику. Люди раділи, стелили на дорогу одяг і гілки й вигукували: «Осанна!»') },
+      { s: '🍞🍷', t: L('Beim letzten Abendmahl teilte Jesus Brot und Wein mit seinen Freunden. Er sagte: „Tut dies zu meinem Gedächtnis.“', 'At the Last Supper Jesus shared bread and wine with His friends. He said, “Do this in remembrance of me.”', 'На Тайній вечері Ісус розділив хліб і вино зі своїми друзями. Він сказав: «Робіть це на спомин про Мене».') },
+      { s: '✝️', bg: 'dark', t: L('Danach wurde Jesus gefangen genommen und am Kreuz getötet, obwohl er nichts Böses getan hatte. Seine Freunde waren sehr traurig. Er wurde in ein Felsengrab gelegt.', 'After that Jesus was arrested and put to death on a cross, even though He had done nothing wrong. His friends were very sad. He was laid in a tomb cut into the rock.', 'Після цього Ісуса схопили й розп’яли на хресті, хоча Він не зробив нічого злого. Його друзі дуже сумували. Його поклали у скельну гробницю.') },
+      { s: '🪨🌅', bg: 'sky', t: L('Am dritten Tag, am Sonntagmorgen, kamen Frauen zum Grab. Der Stein war weggerollt – und das Grab war leer!', 'On the third day, early on Sunday morning, some women came to the tomb. The stone had been rolled away – and the tomb was empty!', 'Третього дня, у неділю вранці, жінки прийшли до гробниці. Камінь був відвалений — і гробниця була порожня!') },
+      { s: '👼✨', bg: 'sky', t: L('Zwei Engel in leuchtenden Kleidern sagten: „Was sucht ihr den Lebenden bei den Toten? Er ist nicht hier, er ist auferstanden!“', 'Two angels in shining clothes said, “Why do you look for the living among the dead? He is not here; He has risen!”', 'Два ангели в білосніжному одязі сказали: «Чого шукаєте Живого між мертвими? Його тут немає, Він воскрес!»') },
+      { s: '🙌💛', t: L('Jesus lebt! Er zeigte sich seinen Freunden, aß mit ihnen und tröstete sie. Darum feiern wir Ostern.', 'Jesus is alive! He appeared to His friends, ate with them and comforted them. That is why we celebrate Easter.', 'Ісус живий! Він з’явився своїм друзям, їв із ними й утішав їх. Тому ми святкуємо Великдень.') },
+    ],
+    takeaway: L('Jesus ist stärker als der Tod. Seine Liebe ist größer als alles Traurige.', 'Jesus is stronger than death. His love is bigger than anything sad.', 'Ісус сильніший за смерть. Його любов більша за будь-який сум.'),
+    quiz: [
+      { type: 'choice', q: L('Worauf ritt Jesus nach Jerusalem?', 'What did Jesus ride into Jerusalem?', 'На чому Ісус в’їхав до Єрусалима?'),
+        o: [L('Auf einem Esel', 'A donkey', 'На ослику'), L('Auf einem Pferd', 'A horse', 'На коні'), L('Auf einem Kamel', 'A camel', 'На верблюді')], c: 0,
+        h: L('Ein kleines Tier mit langen Ohren.', 'A small animal with long ears.', 'Невелика тварина з довгими вухами.') },
+      { type: 'choice', q: L('Was teilte Jesus beim letzten Abendmahl?', 'What did Jesus share at the Last Supper?', 'Що Ісус розділив на Тайній вечері?'),
+        o: [L('Brot und Wein', 'Bread and wine', 'Хліб і вино'), L('Fisch und Äpfel', 'Fish and apples', 'Рибу та яблука'), L('Gold und Silber', 'Gold and silver', 'Золото й срібло')], c: 0,
+        h: L('Daran erinnern sich Christen bis heute beim Abendmahl.', 'Christians still remember it at Communion today.', 'Християни досі згадують це під час Причастя.') },
+      { type: 'tf', q: L('Am Ostermorgen war das Grab leer.', 'On Easter morning the tomb was empty.', 'У великодній ранок гробниця була порожня.'), a: true,
+        h: L('Der Stein war weggerollt …', 'The stone had been rolled away …', 'Камінь був відвалений …') },
+      { type: 'choice', q: L('Was sagten die Engel zu den Frauen?', 'What did the angels tell the women?', 'Що ангели сказали жінкам?'),
+        o: [L('„Er ist auferstanden!“', '“He has risen!”', '«Він воскрес!»'), L('„Er ist verreist.“', '“He went on a trip.”', '«Він поїхав».'), L('„Er schläft.“', '“He is sleeping.”', '«Він спить».')], c: 0,
+        h: L('Darum feiern wir Ostern!', 'That’s why we celebrate Easter!', 'Тому ми святкуємо Великдень!') },
+    ] },
+  { id: 'l12', icon: '🔥', nt: true, title: L('Pfingsten', 'Pentecost', 'П’ятидесятниця'), ref: L('Apostelgeschichte 1–2', 'Acts 1–2', 'Дії 1–2'), full: true,
+    teaser: L('Der Heilige Geist kommt, und die Jünger erzählen allen von Jesus.', 'The Holy Spirit comes, and the disciples tell everyone about Jesus.', 'Сходить Святий Дух, і учні розповідають усім про Ісуса.'),
+    intro: L('Jesus lebt! Aber wie geht es weiter? Jetzt beginnt ein neues Kapitel …', 'Jesus is alive! But what happens next? A new chapter begins …', 'Ісус живий! Але що далі? Починається новий розділ …'),
+    slides: [
+      { s: '☁️', bg: 'sky', t: L('Nach 40 Tagen ging Jesus zurück zu seinem Vater in den Himmel. Vorher versprach er: „Ihr werdet die Kraft des Heiligen Geistes bekommen und allen von mir erzählen.“', 'After 40 days Jesus went back to His Father in heaven. Before that He promised, “You will receive the power of the Holy Spirit and tell everyone about me.”', 'Через 40 днів Ісус вознісся до Свого Отця на небо. Перед тим Він пообіцяв: «Ви приймете силу Святого Духа і розповідатимете всім про Мене».') },
+      { s: '🏠🙏', t: L('Die Jünger warteten in Jerusalem und beteten zusammen. Es war das Pfingstfest, und die Stadt war voller Menschen aus vielen Ländern.', 'The disciples waited in Jerusalem and prayed together. It was the feast of Pentecost, and the city was full of people from many countries.', 'Учні чекали в Єрусалимі й разом молилися. Було свято П’ятидесятниці, і місто було повне людей з різних країн.') },
+      { s: '💨🔥', t: L('Plötzlich kam ein Brausen wie von einem starken Wind. Über jedem Jünger erschien etwas wie eine kleine Flamme. Alle wurden vom Heiligen Geist erfüllt.', 'Suddenly there was a sound like a strong wind. Something like a small flame appeared over each disciple. They were all filled with the Holy Spirit.', 'Раптом почувся шум, ніби від сильного вітру. Над кожним учнем з’явилося щось, схоже на вогняний язичок. І всі вони сповнилися Святого Духа.') },
+      { s: '🗣️🌍', bg: 'sky', t: L('Die Jünger begannen, in vielen Sprachen zu reden. Jeder Besucher hörte in seiner eigenen Sprache von Gottes großen Taten – fast wie in unserem Spiel mit drei Sprachen!', 'The disciples began to speak in many languages. Every visitor heard about God’s great deeds in their own language – a bit like our game with three languages!', 'Учні почали говорити різними мовами. Кожен гість чув про великі Божі діла своєю рідною мовою — майже як у нашій грі з трьома мовами!') },
+      { s: '🧔📢', t: L('Petrus erzählte allen von Jesus. An diesem Tag ließen sich etwa 3000 Menschen taufen. So begann die Kirche.', 'Peter told everyone about Jesus. That day about 3,000 people were baptised. That is how the church began.', 'Петро розповів усім про Ісуса. Того дня охрестилося близько трьох тисяч людей. Так почалася Церква.') },
+      { s: '🍞🤝', bg: 'sky', t: L('Die ersten Christen trafen sich, beteten, aßen zusammen und teilten alles miteinander. Und bis heute erzählen Menschen auf der ganzen Welt von Jesus.', 'The first Christians met together, prayed, ate together and shared everything. And to this day people all over the world tell others about Jesus.', 'Перші християни збиралися разом, молилися, разом їли й ділилися всім. І досі люди по всьому світу розповідають про Ісуса.') },
+    ],
+    takeaway: L('Durch den Heiligen Geist ist Gott immer bei uns. Und du darfst diese gute Nachricht weitererzählen!', 'Through the Holy Spirit God is always with us. And you can share this good news too!', 'Через Святого Духа Бог завжди з нами. І ти теж можеш розповідати цю добру новину іншим!'),
+    quiz: [
+      { type: 'choice', q: L('Wen schickte Gott den Jüngern an Pfingsten?', 'Who did God send to the disciples at Pentecost?', 'Кого Бог послав учням на П’ятидесятницю?'),
+        o: [L('Den Heiligen Geist', 'The Holy Spirit', 'Святого Духа'), L('Einen König', 'A king', 'Царя'), L('Einen großen Fisch', 'A big fish', 'Велику рибу')], c: 0,
+        h: L('Jesus hatte es vorher versprochen.', 'Jesus had promised this beforehand.', 'Ісус пообіцяв це заздалегідь.') },
+      { type: 'choice', q: L('Was erschien über den Jüngern?', 'What appeared over the disciples?', 'Що з’явилося над учнями?'),
+        o: [L('Etwas wie kleine Flammen', 'Something like small flames', 'Щось, схоже на вогняні язички'), L('Ein Regenbogen', 'A rainbow', 'Веселка'), L('Viele Sterne', 'Lots of stars', 'Багато зірок')], c: 0,
+        h: L('Hell und warm wie Feuer.', 'Bright and warm like fire.', 'Яскраве й тепле, як вогонь.') },
+      { type: 'tf', q: L('Die Besucher hörten die Jünger in ihrer eigenen Sprache.', 'The visitors heard the disciples in their own language.', 'Гості чули учнів своєю рідною мовою.'), a: true,
+        h: L('Fast wie in unserem Spiel …', 'A bit like our game …', 'Майже як у нашій грі …') },
+      { type: 'choice', q: L('Wie viele Menschen ließen sich an diesem Tag taufen?', 'How many people were baptised that day?', 'Скільки людей охрестилося того дня?'),
+        o: [L('Etwa 3000', 'About 3,000', 'Близько 3000'), L('Zwölf', 'Twelve', 'Дванадцять'), L('Nur einer', 'Just one', 'Лише один')], c: 0,
+        h: L('Eine Zahl mit drei Nullen.', 'A number with three zeros.', 'Число з трьома нулями.') },
+    ] },
+];
+
+const TF_TRUE = L('Richtig', 'True', 'Правда'), TF_FALSE = L('Falsch', 'False', 'Неправда');
+const FINAL_N = 10, PASS = 7, FINAL_NT = 4; // the test draws FINAL_NT New-Testament + (FINAL_N - FINAL_NT) Old-Testament questions
+const FINAL = [
+  { nt: true, q: L('Wer folgte dem Stern zu Jesus?', 'Who followed the star to Jesus?', 'Хто йшов за зорею до Ісуса?'), o: [L('Die Weisen aus dem Osten', 'The wise men from the East', 'Мудреці зі Сходу'), L('Noah und seine Familie', 'Noah and his family', 'Ной і його сім’я'), L('Die Philister', 'The Philistines', 'Филистимляни')], c: 0 },
+  { nt: true, q: L('Was lehrt das Gleichnis vom verlorenen Schaf?', 'What does the parable of the lost sheep teach?', 'Чого вчить притча про загублену вівцю?'), o: [L('Gott sucht jeden, der verloren ist', 'God looks for everyone who is lost', 'Бог шукає кожного, хто загубився'), L('Man soll Schafe zählen', 'You should count sheep', 'Треба рахувати овець'), L('Hirten sind streng', 'Shepherds are strict', 'Пастухи суворі')], c: 0 },
+  { nt: true, q: L('Wie viele Menschen machte Jesus mit 5 Broten und 2 Fischen satt?', 'How many people did Jesus feed with 5 loaves and 2 fish?', 'Скількох людей Ісус нагодував п’ятьма хлібами й двома рибинами?'), o: [L('Über 5000', 'Over 5,000', 'Понад 5000'), L('Zwölf', 'Twelve', 'Дванадцятьох'), L('Hundert', 'One hundred', 'Сотню')], c: 0 },
+  { nt: true, q: L('Was feiern wir an Ostern?', 'What do we celebrate at Easter?', 'Що ми святкуємо на Великдень?'), o: [L('Jesus ist auferstanden', 'Jesus has risen', 'Ісус воскрес'), L('Jesus wurde geboren', 'Jesus was born', 'Ісус народився'), L('Noah baute die Arche', 'Noah built the ark', 'Ной збудував ковчег')], c: 0 },
+  { nt: true, q: L('Was geschah an Pfingsten?', 'What happened at Pentecost?', 'Що сталося на П’ятидесятницю?'), o: [L('Der Heilige Geist kam', 'The Holy Spirit came', 'Зійшов Святий Дух'), L('Das Meer teilte sich', 'The sea parted', 'Розступилося море'), L('Es regnete 40 Tage', 'It rained for 40 days', 'Дощ ішов 40 днів')], c: 0 },
+  { q: L('Wie viele Nachkommen versprach Gott Abraham?', 'How many descendants did God promise Abraham?', 'Скільки нащадків Бог пообіцяв Авраамові?'), o: [L('So viele wie Sterne am Himmel', 'As many as the stars in the sky', 'Стільки, скільки зірок на небі'), L('Genau zwei', 'Exactly two', 'Рівно двох'), L('Keinen einzigen', 'Not a single one', 'Жодного')], c: 0 },
+  { q: L('Warum waren Josefs Brüder neidisch?', 'Why were Joseph’s brothers jealous?', 'Чому брати заздрили Йосипу?'), o: [L('Der Vater liebte Josef besonders', 'Their father loved Joseph especially', 'Батько любив Йосипа найбільше'), L('Josef war der Älteste', 'Joseph was the oldest', 'Йосип був найстаршим'), L('Josef war schon König', 'Joseph was already king', 'Йосип уже був царем')], c: 0 },
+  { q: L('Wer führte das Volk Israel aus Ägypten?', 'Who led the people of Israel out of Egypt?', 'Хто вивів народ Ізраїлю з Єгипту?'), o: [L('Mose', 'Moses', 'Мойсей'), L('Noah', 'Noah', 'Ной'), L('Jona', 'Jonah', 'Йона')], c: 0 },
+  { q: L('Womit besiegte David den Riesen Goliat?', 'What did David use to defeat the giant Goliath?', 'Чим Давид переміг велетня Голіята?'), o: [L('Mit Schleuder und Stein', 'A sling and a stone', 'Пращею й каменем'), L('Mit einem Schwert', 'A sword', 'Мечем'), L('Mit einer Armee', 'An army', 'Військом')], c: 0 },
+  { q: L('Wer verschluckte Jona?', 'What swallowed Jonah?', 'Хто проковтнув Йону?'), o: [L('Ein großer Fisch', 'A big fish', 'Велика риба'), L('Ein Löwe', 'A lion', 'Лев'), L('Ein Krokodil', 'A crocodile', 'Крокодил')], c: 0 },
+  { q: L('Was schuf Gott am ersten Tag?', 'What did God create on the first day?', 'Що Бог створив першого дня?'), o: [L('Das Licht', 'Light', 'Світло'), L('Die Pflanzen', 'Plants', 'Рослини'), L('Die Vögel', 'Birds', 'Птахів')], c: 0 },
+  { q: L('Wie hießen die ersten Menschen?', 'What were the first people called?', 'Як звали перших людей?'), o: [L('Adam und Eva', 'Adam and Eve', 'Адам і Єва'), L('Noah und Sara', 'Noah and Sarah', 'Ной і Сарра'), L('David und Ruth', 'David and Ruth', 'Давид і Рут')], c: 0 },
+  { q: L('Wie viele Tage dauerte die Schöpfung bis zum Ruhetag?', 'How many days did creation take before the day of rest?', 'Скільки днів тривало створення до дня відпочинку?'), o: [L('6 Tage', '6 days', '6 днів'), L('3 Tage', '3 days', '3 дні'), L('40 Tage', '40 days', '40 днів')], c: 0 },
+  { q: L('Wer kam mit in die Arche?', 'Who went into the ark?', 'Хто увійшов до ковчега?'), o: [L('Noahs Familie und die Tiere', 'Noah’s family and the animals', 'Сім’я Ноя і тварини'), L('Nur Noah', 'Only Noah', 'Тільки Ной'), L('Alle Menschen', 'Everyone', 'Усі люди')], c: 0 },
+  { q: L('Wo landete die Arche?', 'Where did the ark come to rest?', 'Де зупинився ковчег?'), o: [L('Auf den Bergen Ararat', 'On the mountains of Ararat', 'На горах Арарат'), L('In Ägypten', 'In Egypt', 'У Єгипті'), L('Auf einer Insel', 'On an island', 'На острові')], c: 0 },
+  { q: L('Was bedeutet der Regenbogen?', 'What does the rainbow mean?', 'Що означає веселка?'), o: [L('Gott hält sein Versprechen', 'God keeps His promise', 'Бог дотримує обіцянки'), L('Es kommt Regen', 'Rain is coming', 'Буде дощ'), L('Die Sonne geht unter', 'The sun is setting', 'Сонце сідає')], c: 0 },
+];
+
+/* ---------- state ---------- */
+const KEY = 'bibelquest.v1';
+const fresh = () => ({ lang: null, done: {}, points: 0, finalScore: null, name: '', unlockAll: false });
+let S = fresh();
+try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (!S.lang) { const n = (navigator.language || 'de').slice(0, 2); S.lang = n === 'uk' || n === 'ru' ? 'uk' : n === 'en' ? 'en' : 'de'; }
+const t = (k) => UI[S.lang][k];
+const tx = (o) => o[S.lang];
+let view = { name: 'start' };
+
+/* ---------- narrator (Lumi the dove) ---------- */
+const DOVE = `<svg class="dove" viewBox="0 0 130 110" aria-hidden="true">
+ <ellipse cx="65" cy="104" rx="34" ry="5" fill="rgba(43,35,80,.12)"/>
+ <path d="M18 62 L2 50 L6 72 Z" fill="#fff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="58" cy="68" rx="40" ry="28" fill="#fff" stroke="#2b2350" stroke-width="3"/>
+ <circle cx="94" cy="42" r="19" fill="#fff" stroke="#2b2350" stroke-width="3"/>
+ <path d="M111 40 L125 45 L111 50 Z" fill="#f3a531" stroke="#2b2350" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M120 46 q6 10 -2 18" fill="none" stroke="#3f8f4f" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="121" cy="58" rx="6" ry="3.5" fill="#6cbf6a" transform="rotate(-40 121 58)"/>
+ <circle cx="99" cy="38" r="3.6" fill="#2b2350"/><circle cx="100.3" cy="36.8" r="1.2" fill="#fff"/>
+ <circle cx="91" cy="49" r="4" fill="#ffc6c6" opacity=".8"/>
+ <path class="wing" d="M38 60 q22 -26 46 -4 q-14 22 -46 4 Z" fill="#eef1ff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>
+</svg>`;
+const narr = (text, id = 'say') => `<div class="narr">${DOVE}<div class="bubble" id="${id}">${text}</div></div>`;
+function hop() { const d = $('.dove'); anim(d, { y: [0, -14, 0], rotate: [0, -6, 0] }, { duration: .5 }); }
+/* ---------- living scenes: particles / weather / light over the illustration ---------- */
+const rnd = (a, b) => a + Math.random() * (b - a);
+function fxKind(sl) {
+  const s = sl.s;
+  if (/🌧|⛈/.test(s)) return 'rain';
+  if (/🔥/.test(s)) return 'embers';
+  if (sl.bg === 'dark' || /⭐|🌌|🌙/.test(s)) return 'stars';
+  if (/🌊|🐋|⛵|🐟/.test(s)) return 'water';
+  if (/✨|👼|🌈|💡|🙌|💛|🎄|☁️|👶|🤗/.test(s)) return 'sparkle';
+  return 'motes';
+}
+function sceneFx(scene, sl) {
+  const kind = fxKind(sl), fx = document.createElement('div');
+  fx.className = 'fx fx-' + kind;
+  const N = { rain: 46, embers: 22, stars: 28, water: 16, sparkle: 18, motes: 16 }[kind];
+  for (let i = 0; i < N; i++) {
+    const p = document.createElement('i'); p.className = 'p';
+    p.style.left = rnd(0, 100) + '%'; p.style.top = rnd(0, 100) + '%';
+    if (kind !== 'rain') { const sz = kind === 'stars' ? rnd(2, 4) : kind === 'motes' ? rnd(4, 10) : rnd(3, 8); p.style.width = p.style.height = sz + 'px'; }
+    fx.appendChild(p);
+    const d = { duration: 0, delay: rnd(0, 3), repeat: Infinity, ease: 'linear' };
+    if (kind === 'rain') anim(p, { y: ['-120%', '520%'], opacity: [0, .7, .7, 0] }, { ...d, duration: rnd(.5, .9), delay: rnd(0, 1) });
+    else if (kind === 'embers') anim(p, { y: [0, -rnd(120, 260)], x: [0, rnd(-30, 30)], opacity: [0, 1, 0], scale: [1, .3] }, { ...d, duration: rnd(2.5, 4.5) });
+    else if (kind === 'stars') anim(p, { opacity: [.15, 1, .15], scale: [.6, 1.3, .6] }, { ...d, duration: rnd(1.6, 3.4), ease: 'easeInOut' });
+    else if (kind === 'water') anim(p, { y: [0, -rnd(20, 50)], x: [0, rnd(-20, 20)], opacity: [0, .8, 0] }, { ...d, duration: rnd(3, 5), ease: 'easeInOut' });
+    else if (kind === 'sparkle') anim(p, { opacity: [0, 1, 0], scale: [.2, 1.4, .2], rotate: [0, 90] }, { ...d, duration: rnd(1.8, 3.2), ease: 'easeInOut' });
+    else anim(p, { y: [0, -rnd(30, 70)], x: [0, rnd(-25, 25)], opacity: [0, .75, 0] }, { ...d, duration: rnd(5, 9), ease: 'easeInOut' });
+  }
+  const glint = document.createElement('div'); glint.className = 'glint';
+  scene.append(fx, glint);
+  anim(glint, { x: ['-120%', '220%'] }, { duration: 2.8, delay: 1.2, repeat: Infinity, repeatDelay: 6, ease: 'easeInOut' });
+  // tap on the picture → a little burst of light (kids poke the screen anyway)
+  scene.addEventListener('pointerdown', (e) => {
+    const r = scene.getBoundingClientRect();
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement('i'); b.className = 'burst';
+      b.style.left = (e.clientX - r.left) + 'px'; b.style.top = (e.clientY - r.top) + 'px';
+      scene.appendChild(b);
+      const a = (i / 12) * Math.PI * 2, dist = rnd(40, 90);
+      anim(b, { x: [0, Math.cos(a) * dist], y: [0, Math.sin(a) * dist], opacity: [1, 0], scale: [1, .2] }, { duration: .7, ease: 'easeOut' });
+      setTimeout(() => b.remove(), 750);
+    }
+  });
+}
+// narration text fades in word by word, like it is being told
+function revealWords(el) {
+  if (!el || !M) return;
+  const walk = (node) => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) frag.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.append(s); } });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(el);
+  anim($$('.w', el), { opacity: [0, 1], y: [6, 0] }, { delay: stag(.045), duration: .35 });
+}
+function say(html) { const b = $('#say'); if (!b) return; b.innerHTML = html; anim(b, { scale: [.85, 1], opacity: [0, 1] }, { type: 'spring', bounce: .45, duration: .5 }); hop(); }
+
+let player = null;
+function hush() { if (player) { player.pause(); player = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function speak(text, key) {
+  hush();
+  const file = key && ASSETS.audio?.[S.lang]?.[key];
+  if (file) { player = new Audio(file); player.play().catch(() => {}); return; }
+  if (!('speechSynthesis' in window)) return toast('🔇');
+  const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, ''));
+  u.lang = { de: 'de-DE', en: 'en-GB', uk: 'uk-UA' }[S.lang]; u.rate = .92;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- chrome ---------- */
+function chrome() {
+  document.documentElement.lang = S.lang;
+  $('#pts').textContent = '⭐ ' + S.points;
+  $('#pts').title = t('points');
+  $('#voice').textContent = S.autoVoice ? '🔊' : '🔇';
+  $('#langbar').innerHTML = ['de', 'en', 'uk'].map(l => `<button class="${l === S.lang ? 'on' : ''}" data-l="${l}">${l.toUpperCase()}</button>`).join('');
+}
+$('#langbar').addEventListener('click', e => { const l = e.target.dataset.l; if (!l) return; S.lang = l; save(); hush(); render(); });
+
+$('#voice').addEventListener('click', () => { S.autoVoice = !S.autoVoice; save(); chrome(); if (!S.autoVoice) hush(); toast(S.autoVoice ? '🔊 Lumi liest vor' : '🔇'); });
+const autoSay = (text, key) => { if (S.autoVoice) setTimeout(() => speak(text, key), 350); };
+
+function toast(msg) {
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el);
+  anim(el, { y: [30, 0], opacity: [0, 1] }, { duration: .3 });
+  setTimeout(() => el.remove(), 2200);
+}
+function modal(html) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="card modal">${html}<div class="center" style="margin-top:16px"><button class="btn" data-close>${t('close')}</button></div></div>`;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.dataset.close !== undefined) bg.remove(); });
+  document.body.appendChild(bg);
+  anim(bg.firstChild, { scale: [.8, 1], opacity: [0, 1] }, { type: 'spring', bounce: .4, duration: .45 });
+}
+function go(name, params = {}) { view = { name, ...params }; hush(); render(); window.scrollTo({ top: 0 }); }
+function render() {
+  chrome();
+  ({ start: rStart, map: rMap, lesson: rLesson, quiz: rQuiz, result: rResult, final: rFinal, cert: rCert })[view.name]();
+  anim(app, { opacity: [0, 1], y: [12, 0] }, { duration: .3 });
+  // Lumi is alive: gentle floating + wing flaps
+  $$('.dove').forEach((d, i) => {
+    anim(d, { y: [0, -5] }, { duration: 1.8, delay: i * .3, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
+    anim(d.querySelector('.wing'), { rotate: [0, -14, 0, -8, 0] }, { duration: 1.4, delay: .4 + i * .3, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' });
+  });
+}
+
+/* ---------- START ---------- */
+function rStart() {
+  app.innerHTML = `<section class="hero">
+    ${DOVE}
+    <h1>Bibel-Quest</h1>
+    <p class="sub">${t('tagline')}</p>
+    <div class="langpick">
+      ${[['de', '🇩🇪', 'Deutsch'], ['en', '🇬🇧', 'English'], ['uk', '🇺🇦', 'Українська']].map(([l, f, n]) => `<button data-l="${l}" class="${l === S.lang ? 'on' : ''}"><span class="fl">${f}</span>${n}</button>`).join('')}
+    </div>
+    <button class="btn big" id="go">${t('start')} ▶</button>
+    <div style="max-width:520px;margin:28px auto 0;text-align:left">${narr(t('hello'))}</div>
+  </section>`;
+  $('.langpick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.l; save(); render(); });
+  $('#go').onclick = () => go('map');
+  anim($('.hero .dove'), { y: [-30, 0], rotate: [-10, 0] }, { type: 'spring', bounce: .5, duration: .8 });
+  anim($$('.langpick button'), { y: [20, 0], opacity: [0, 1] }, { delay: stag(.08) });
+}
+
+/* ---------- MAP ---------- */
+const DECO = [[.08, .12, '☁️'], [.7, .3, '☁️'], [.15, .55, '🕊️'], [.75, .62, '☁️'], [.1, .8, '✨'], [.8, .9, '☁️']]; // floating map decorations [x, y share, emoji]
+const isOpen = (i) => S.unlockAll || i === 0 || !!S.done[LESSONS[i - 1].id];
+const finalOpen = () => S.unlockAll || LESSONS.filter(l => l.full).every(l => S.done[l.id]);
+function rMap() {
+  const entries = [{ k: 'banner', key: 'ot' }];
+  LESSONS.forEach((l, i) => { if (l.nt && !LESSONS[i - 1].nt) { entries.push({ k: 'banner', key: 'bridge' }); entries.push({ k: 'banner', key: 'nt' }); } entries.push({ k: 'lesson', l, i }); });
+  entries.push({ k: 'final' }, { k: 'cert' });
+  const xs = [.5, .76, .5, .24];
+  let y = 40, ni = 0, ntStart = 0; const pts = [];
+  const html = entries.map(e => {
+    if (e.k === 'banner') {
+      const h = e.key === 'bridge' ? 70 : 50; const yy = y + h / 2 - 10;
+      if (e.key === 'nt') ntStart = y - 20;
+      y += h + 10;
+      return `<div class="banner ${e.key === 'bridge' ? 'bridge' : ''}" style="top:${yy - 18}px">${e.key === 'bridge' ? '📖 ' : ''}${t(e.key)}</div>`;
+    }
+    const x = xs[ni++ % 4]; y += 60; const yy = y; y += 70; pts.push([x, yy]);
+    let cls = '', disc = '', lbl = '', num = '', extra = '', act = '';
+    if (e.k === 'lesson') {
+      const { l, i } = e; num = `<span class="num">${i + 1}</span>`; lbl = tx(l.title);
+      if (!l.full) { cls = 'soon'; act = `soon:${i}`; }
+      else if (S.done[l.id]) { cls = 'done'; act = `lesson:${i}`; extra = `<span class="st">${'⭐'.repeat(S.done[l.id].stars)}</span>`; }
+      else if (isOpen(i)) { cls = 'cur'; act = `lesson:${i}`; }
+      else { cls = 'locked'; act = 'locked'; }
+      disc = l.icon;
+    } else if (e.k === 'final') {
+      disc = '🏆'; lbl = t('final'); act = finalOpen() ? 'final' : 'finallocked';
+      cls = S.finalScore >= PASS ? 'done' : finalOpen() ? 'cur' : 'locked';
+    } else {
+      disc = '📜'; lbl = t('cert'); act = S.finalScore >= PASS || S.unlockAll ? 'cert' : 'locked';
+      cls = S.finalScore >= PASS ? 'cur' : 'locked';
+    }
+    return `<button class="node ${cls}" data-a="${act}" style="left:${x * 100}%;top:${yy}px"><span class="disc">${num}${disc}${extra}</span><span class="lbl" data-soon="${t('soon')}">${lbl}</span></button>`;
+  }).join('');
+  const H = y + 20;
+  app.innerHTML = `<div style="margin-bottom:16px">${narr(t('mapHello'))}</div>
+    <div class="map" id="map" style="height:${H}px">
+      <div class="region ot" style="top:0;height:${ntStart - 10}px"></div>
+      <div class="region nt" style="top:${ntStart}px;height:${H - ntStart}px"></div>
+      ${DECO.map(([x, yf, e]) => `<span class="deco" style="left:${x * 100}%;top:${yf * H}px">${e}</span>`).join('')}
+      <svg class="path" id="pathsvg"></svg>${html}
+    </div>`;
+  // winding dotted path through the nodes
+  // viewBox width 100 + preserveAspectRatio=none → path scales with the map width, no layout measuring needed
+  const mapEl = $('#map'), W = 100, svg = $('#pathsvg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+  let d = `M ${pts[0][0] * W} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const my = (y0 + y1) / 2; d += ` C ${x0 * W} ${my}, ${x1 * W} ${my}, ${x1 * W} ${y1}`; }
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--line)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  $$('.deco').forEach((el, i) => anim(el, { x: [0, i % 2 ? -40 : 40], y: [0, -8] }, { duration: 6 + i, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }));
+  anim($$('.node'), { scale: [.4, 1], opacity: [0, 1] }, { delay: stag(.04), type: 'spring', bounce: .5, duration: .5 });
+  mapEl.addEventListener('click', e => {
+    const b = e.target.closest('.node'); if (!b) return; const [a, i] = b.dataset.a.split(':');
+    if (a === 'lesson') go('lesson', { i: +i, slide: 0 });
+    else if (a === 'soon') { const l = LESSONS[+i]; modal(`<div class="center" style="font-size:64px">${l.icon}</div><h2 class="center">${tx(l.title)}</h2><p class="center muted" style="font-weight:800">${t('soonTitle')}</p>${narr(`${t('soonText')}<br><b>${tx(l.teaser)}</b>`, 'm')}`); }
+    else if (a === 'final') go('final', { phase: 'intro' });
+    else if (a === 'finallocked') { anim(b, { x: [0, -8, 8, -8, 0] }, { duration: .35 }); toast(t('finalLocked')); }
+    else if (a === 'cert') go('cert');
+    else { anim(b, { x: [0, -8, 8, -8, 0] }, { duration: .35 }); toast(t('locked')); }
+  });
+  autoSay(t('mapHello'), 'ui_mapHello');
+  const cur = $('.node.cur'); if (cur) setTimeout(() => cur.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+}
+
+/* ---------- LESSON ---------- */
+function rLesson() {
+  const l = LESSONS[view.i], n = l.slides.length, k = view.slide;
+  const intro = k === 0;
+  const sl = l.slides[k], last = k === n - 1, akey = `${l.id}_${k}`, img = ASSETS.img?.[akey];
+  app.innerHTML = `
+    <div class="lhead"><button class="x" id="x" title="${t('toMap')}">✕</button>
+      <div><h2>${l.icon} ${tx(l.title)}</h2><div class="ref">📖 ${tx(l.ref)}</div></div>
+      <div class="dots">${l.slides.map((_, j) => `<i class="${j <= k ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="scene ${sl.bg || ''} ${img ? 'has-img' : ''}" id="scene">${img ? `<img class="sceneimg" id="simg" src="${img}" alt="">` : ''}${sl.day ? `<span class="day">${S.lang === 'de' ? 'Tag' : S.lang === 'en' ? 'Day' : 'День'} ${sl.day}</span>` : ''}${img ? '' : `<span id="emo">${sl.s}</span>`}</div>
+    ${narr((intro ? `<span class="muted">${tx(l.intro)}</span><br>` : '') + tx(sl.t))}
+    ${last ? `<div class="takeaway" id="tk"><b>💡 ${t('remember')}</b>${tx(l.takeaway)}</div>` : ''}
+    <div class="controls">
+      <button class="btn sec" id="prev" ${k === 0 ? 'disabled' : ''}>◀ ${t('back')}</button>
+      <button class="btn sec iconbtn" id="spk" title="${t('listen')}">🔊</button>
+      <button class="btn" id="next">${last ? t('toQuiz') + ' ✏️' : t('next') + ' ▶'}</button>
+    </div>`;
+  $('#x').onclick = () => go('map');
+  $('#prev').onclick = () => go('lesson', { i: view.i, slide: k - 1, dir: -1 });
+  $('#next').onclick = () => last ? go('quiz', { i: view.i, qi: 0, mistakes: 0, pts: 0 }) : go('lesson', { i: view.i, slide: k + 1, dir: 1 });
+  const spoken = tx(sl.t) + (last ? '. ' + tx(l.takeaway) : '');
+  $('#spk').onclick = () => speak(spoken, akey);
+  autoSay(spoken, akey);
+  const scene = $('#scene');
+  anim(scene, { x: [(view.dir || 1) * 60, 0], opacity: [0, 1], scale: [.97, 1] }, { type: 'spring', bounce: .25, duration: .6 });
+  if (img) {
+    const im = $('#simg');
+    anim(im, { opacity: [0, 1] }, { duration: .6 });
+    // Ken Burns in, then the picture keeps "breathing" slowly so the scene never stands still
+    anim(im, { scale: [1.14, 1.03], x: k % 2 ? ['-3%', '1%'] : ['3%', '-1%'] }, { duration: 7, ease: 'easeOut' });
+    anim(im, { scale: [1.03, 1.07], y: ['0%', '-1.5%'] }, { delay: 7, duration: 9, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
+    sceneFx(scene, sl);
+  } else anim($('#emo'), { scale: [.3, 1.08, 1], rotate: [-12, 0] }, { duration: .7 });
+  revealWords($('#say'));
+  hop();
+  if (last) anim($('#tk'), { y: [16, 0], opacity: [0, 1] }, { delay: .3, duration: .4 });
+}
+
+/* ---------- QUIZ ---------- */
+function rQuiz() {
+  const l = LESSONS[view.i], qs = l.quiz, q0 = qs[view.qi];
+  // "tf" (true/false) is rendered as a fixed two-option choice
+  const q = q0.type === 'tf' ? { ...q0, type: 'choice', o: [TF_TRUE, TF_FALSE], c: q0.a ? 0 : 1, fixed: true } : q0;
+  app.innerHTML = `
+    <div class="lhead"><button class="x" id="x">✕</button><div><h2>${l.icon} ${tx(l.title)}</h2><div class="ref">${t('question')} ${view.qi + 1} ${t('of')} ${qs.length}</div></div></div>
+    <div class="bar"><i style="width:${(view.qi / qs.length) * 100}%"></i></div>
+    <div class="q">${tx(q.q)}</div>
+    <div id="qbody"></div>
+    <div class="feedback">${narr(q.type === 'order' ? t('orderHint') : '🤔')}</div>
+    <div class="controls" style="justify-content:flex-end"><button class="btn" id="next" style="visibility:hidden">${t('next')} ▶</button></div>`;
+  $('#x').onclick = () => go('map');
+  const next = $('#next');
+  const finish = () => { next.style.visibility = 'visible'; anim(next, { scale: [.6, 1] }, { type: 'spring', bounce: .6 }); };
+  next.onclick = () => view.qi + 1 < qs.length ? go('quiz', { ...view, qi: view.qi + 1 }) : endLesson();
+  const praise = () => { const c = t('correct'); return '🎉 ' + c[Math.floor(Math.random() * c.length)]; };
+
+  if (q.type === 'choice') {
+    let tries = 0;
+    const order = q.fixed ? q.o.map((_, j) => j) : shuffle(q.o.map((_, j) => j));
+    $('#qbody').innerHTML = `<div class="opts"${q.fixed ? ' style="grid-template-columns:1fr 1fr"' : ''}>${order.map((j, n) => `<button class="opt" data-j="${j}"${q.fixed ? ' style="justify-content:center;font-size:22px"' : ''}>${q.fixed ? (j === 0 ? '👍 ' : '👎 ') : `<span class="k">${'ABC'[n]}</span>`}${tx(q.o[j])}</button>`).join('')}</div>`;
+    anim($$('.opt'), { x: [-20, 0], opacity: [0, 1] }, { delay: stag(.07) });
+    $('#qbody').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      if (+b.dataset.j === q.c) {
+        b.classList.add('ok'); $$('.opt').forEach(o => { o.disabled = true; if (o !== b) o.classList.add('dim'); });
+        const p = tries === 0 ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`);
+        anim(b, { scale: [1, 1.05, 1] }, { duration: .35 }); finish();
+      } else {
+        tries++; view.mistakes++; b.classList.add('bad'); b.disabled = true;
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        say(`${t('wrong')}<br><span class="muted">💡 ${t('hint')}: ${tx(q.h)}</span>`);
+      }
+    });
+  } else {
+    let step = 0, miss = 0;
+    const order = shuffle(q.items.map((_, j) => j));
+    $('#qbody').innerHTML = `<div class="slots">${q.items.map((_, j) => `<span class="slot" id="s${j}">${j + 1}</span>`).join('')}</div>
+      <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${order.map(j => `<button class="opt" data-j="${j}" style="font-size:16px">${tx(q.items[j])}</button>`).join('')}</div>`;
+    anim($$('.opt'), { scale: [.7, 1], opacity: [0, 1] }, { delay: stag(.05) });
+    $('#qbody').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      if (+b.dataset.j === step) {
+        const s = $('#s' + step); s.textContent = tx(q.items[step]); s.classList.add('f');
+        anim(s, { scale: [.5, 1] }, { type: 'spring', bounce: .5 });
+        b.disabled = true; b.classList.add('ok', 'dim'); step++;
+        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); finish(); }
+      } else {
+        miss++; view.mistakes++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        say(t('wrong'));
+      }
+    });
+  }
+}
+function endLesson() {
+  const l = LESSONS[view.i];
+  const stars = view.mistakes === 0 ? 3 : view.mistakes <= 2 ? 2 : 1;
+  const prev = S.done[l.id];
+  const gain = prev ? Math.max(0, view.pts - prev.pts) : view.pts;
+  S.points += gain;
+  S.done[l.id] = { stars: Math.max(stars, prev ? prev.stars : 0), pts: Math.max(view.pts, prev ? prev.pts : 0) };
+  save();
+  go('result', { i: view.i, stars, pts: view.pts });
+}
+
+/* ---------- RESULT ---------- */
+function rResult() {
+  const l = LESSONS[view.i];
+  app.innerHTML = `<div class="card center">
+    <div style="font-size:56px">${l.icon}</div>
+    <h2 style="font-size:30px">${t('lessonDone')}</h2>
+    <div class="stars">${[1, 2, 3].map(s => `<span class="${s <= view.stars ? '' : 'off'}">⭐</span>`).join('')}</div>
+    <div class="big-num">+${view.pts} <span style="font-size:20px" class="muted">${t('points')}</span></div>
+    <div style="margin:18px 0;text-align:left">${narr(tx(l.takeaway))}</div>
+    <div class="row" style="justify-content:center;flex-wrap:wrap">
+      <button class="btn sec" id="again">↺ ${t('again')}</button>
+      <button class="btn" id="map">${t('toMap')} 🗺️</button></div></div>`;
+  anim($$('.stars span:not(.off)'), { scale: [0, 1.4, 1], rotate: [-90, 0] }, { delay: stag(.25), duration: .6 });
+  $('#again').onclick = () => go('lesson', { i: view.i, slide: 0 });
+  $('#map').onclick = () => go('map');
+  if (view.stars === 3) confetti(30);
+}
+
+/* ---------- FINAL TEST ---------- */
+function rFinal() {
+  if (view.phase === 'intro') {
+    app.innerHTML = `<div class="card center"><div style="font-size:72px">🏆</div><h2 style="font-size:30px">${t('final')}</h2>
+      <div style="margin:18px 0;text-align:left">${narr(t('finalIntro'))}</div>
+      <button class="btn big" id="st">${t('startTest')} ▶</button></div>`;
+    autoSay(t('finalIntro'), 'ui_finalIntro');
+    $('#st').onclick = () => go('final', { phase: 'q', qi: 0, score: 0, order: shuffle([...shuffle(FINAL.map((_, j) => j).filter(j => FINAL[j].nt)).slice(0, FINAL_NT), ...shuffle(FINAL.map((_, j) => j).filter(j => !FINAL[j].nt)).slice(0, FINAL_N - FINAL_NT)]) });
+    return;
+  }
+  if (view.phase === 'end') {
+    const ok = view.score >= PASS;
+    app.innerHTML = `<div class="card center"><div style="font-size:72px">${ok ? '🎉' : '💪'}</div>
+      <div class="big-num">${view.score} / ${FINAL_N} <span style="font-size:20px" class="muted">${t('right')}</span></div>
+      <div style="margin:18px 0;text-align:left">${narr(ok ? t('passed') : t('failed'))}</div>
+      <div class="row" style="justify-content:center;flex-wrap:wrap">
+        ${ok ? `<button class="btn big" id="c">📜 ${t('getCert')}</button>` : `<button class="btn sec" id="m">${t('toMap')}</button><button class="btn" id="r">↺ ${t('tryAgain')}</button>`}</div></div>`;
+    if (ok) { $('#c').onclick = () => go('cert'); confetti(40); }
+    else { $('#m').onclick = () => go('map'); $('#r').onclick = () => go('final', { phase: 'intro' }); }
+    return;
+  }
+  const q = FINAL[view.order[view.qi]];
+  const order = shuffle(q.o.map((_, j) => j));
+  app.innerHTML = `<div class="lhead"><button class="x" id="x">✕</button><div><h2>🏆 ${t('final')}</h2><div class="ref">${t('question')} ${view.qi + 1} ${t('of')} ${FINAL_N}</div></div></div>
+    <div class="bar"><i style="width:${(view.qi / FINAL_N) * 100}%;background:var(--gold)"></i></div>
+    <div class="q">${tx(q.q)}</div>
+    <div class="opts">${order.map((j, n) => `<button class="opt" data-j="${j}"><span class="k">${'ABC'[n]}</span>${tx(q.o[j])}</button>`).join('')}</div>`;
+  $('#x').onclick = () => go('map');
+  anim($$('.opt'), { x: [-20, 0], opacity: [0, 1] }, { delay: stag(.07) });
+  $('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    $$('.opt').forEach(o => o.disabled = true);
+    const right = +b.dataset.j === q.c;
+    b.classList.add(right ? 'ok' : 'bad');
+    if (!right) $(`.opt[data-j="${q.c}"]`).classList.add('ok');
+    const score = view.score + (right ? 1 : 0);
+    setTimeout(() => {
+      if (view.qi + 1 < FINAL_N) go('final', { ...view, qi: view.qi + 1, score });
+      else { if (score > (S.finalScore || 0)) { S.points += (score - (S.finalScore || 0)) * 10; S.finalScore = score; save(); } go('final', { phase: 'end', score }); }
+    }, 900);
+  });
+}
+
+/* ---------- CERTIFICATE ---------- */
+function rCert() {
+  const stars = Object.values(S.done).reduce((a, d) => a + d.stars, 0);
+  const date = new Date().toLocaleDateString({ de: 'de-DE', en: 'en-GB', uk: 'uk-UA' }[S.lang]);
+  app.innerHTML = `<div class="no-print" style="margin-bottom:16px">${narr(t('certReady'))}</div>
+    <label class="no-print" style="font-weight:800;display:block;margin-bottom:6px">${t('yourName')}</label>
+    <input class="nameinput no-print" id="nm" maxlength="40" placeholder="${t('namePh')}" value="${esc(S.name)}">
+    <div class="cert" id="cert">
+      <div class="seal">🕊️</div>
+      <h1>${t('cert')}</h1>
+      <div class="muted" style="font-weight:800">${t('certLine1')}</div>
+      <div class="nm" id="nmOut"></div>
+      <p style="font-weight:700;max-width:440px;margin:8px auto;line-height:1.5">${t('certLine2')}</p>
+      <div style="font-size:15px;font-weight:800;margin-top:10px">⭐ ${stars} · ${S.points} ${t('points')} · 🏆 ${S.finalScore ?? '–'}/${FINAL_N}</div>
+      <div class="meta"><div>${t('date')}: ${date}</div><div>Lumi 🕊️ · Bibel-Quest</div></div>
+    </div>
+    <div class="row no-print" style="justify-content:center;margin-top:20px;flex-wrap:wrap">
+      <button class="btn sec" id="m">${t('toMap')}</button><button class="btn" id="p">🖨️ ${t('print')}</button></div>`;
+  autoSay(t('certReady'), 'ui_certReady');
+  const out = $('#nmOut'); out.textContent = S.name || '…';
+  $('#nm').addEventListener('input', e => { S.name = e.target.value; out.textContent = S.name || '…'; save(); });
+  $('#m').onclick = () => go('map');
+  $('#p').onclick = () => window.print();
+  anim($('#cert'), { scale: [.7, 1], rotate: [-4, 0], opacity: [0, 1] }, { type: 'spring', bounce: .35, duration: .8 });
+  confetti(50);
+}
+
+function confetti(n) {
+  if (!M) return;
+  const colors = ['#e8a93a', '#2e9e6b', '#5b7cfa', '#f06292', '#ffd54f', '#4dd0e1'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % colors.length];
+    document.body.appendChild(c);
+    const dur = 1.6 + Math.random() * 1.4, del = Math.random() * .4;
+    anim(c, { y: [0, innerHeight + 40], x: [0, (Math.random() - .5) * 200], rotate: [0, Math.random() * 720] }, { duration: dur, delay: del, ease: 'easeIn' });
+    setTimeout(() => c.remove(), (dur + del) * 1000 + 100);
+  }
+}
+
+/* ---------- prototype panel ---------- */
+$('#proto .pnl').addEventListener('click', e => {
+  const p = e.target.dataset.p; if (!p) return;
+  if (p === 'unlock') { S.unlockAll = true; save(); go('map'); }
+  if (p === 'final') { S.unlockAll = true; save(); go('final', { phase: 'intro' }); }
+  if (p === 'cert') { S.unlockAll = true; if (!S.finalScore) S.finalScore = FINAL_N; save(); go('cert'); }
+  if (p === 'reset') { const lang = S.lang; S = fresh(); S.lang = lang; save(); go('start'); }
+  $('#proto').classList.remove('open');
+});
+
+window.BQ_selftest = () => {
+  const errs = [];
+  for (const l of LESSONS) for (const lg of ['de', 'en', 'uk']) {
+    if (!l.title[lg]) errs.push(l.id + ' title ' + lg);
+    if (l.full) { l.slides.forEach((s, j) => !s.t[lg] && errs.push(`${l.id} slide ${j} ${lg}`)); l.quiz.forEach((q, j) => { if (!q.q[lg] || (q.h && !q.h[lg]) || (q.type !== 'order' && !q.h)) errs.push(`${l.id} q${j} ${lg}`); (q.o || q.items || [TF_TRUE, TF_FALSE]).forEach(o => !o[lg] && errs.push(`${l.id} q${j} opt ${lg}`)); }); }
+    else if (!l.teaser[lg]) errs.push(l.id + ' teaser ' + lg);
+  }
+  FINAL.forEach((q, j) => ['de', 'en', 'uk'].forEach(lg => { if (!q.q[lg] || q.o.some(o => !o[lg])) errs.push('final ' + j + ' ' + lg); }));
+  for (const lg of ['de', 'en', 'uk']) for (const k of Object.keys(UI.de)) if (UI[lg][k] === undefined) errs.push(`UI ${lg}.${k}`);
+  return errs.length ? errs : 'OK';
+};
+
+/* generated NVIDIA assets (tools/generate_assets.mjs); without them the game uses emoji + browser voice */
+let ASSETS = { img: {}, audio: {} };
+try { const r = await fetch('assets/manifest.json', { cache: 'no-store' }); if (r.ok) ASSETS = await r.json(); } catch (e) {}
+
+render();
+</script>
+</body>
+</html>
