@@ -49,6 +49,27 @@ main{padding:20px 0 120px}
 .hero h1{font-size:44px;font-weight:900;letter-spacing:-.5px}
 .hero .sub{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .hero .dove{width:150px;margin:0 auto}
+.hero-stage{position:relative;border-radius:28px;overflow:hidden;padding:34px 16px 30px;margin:0 -4px 6px;box-shadow:var(--shadow);background:linear-gradient(160deg,#ffe9b8,#bfe4ff)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,235,.35),rgba(255,250,235,.82) 70%)}
+.hero-rays{position:absolute;left:50%;top:30%;width:180%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.32) 0 8deg,transparent 8deg 22deg);mask:radial-gradient(circle,#000 10%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%)}
+.hero-in{position:relative;z-index:2}
+.hero-title{font-size:52px;font-weight:900;letter-spacing:-.5px;margin:0}
+.hero-title span{display:inline-block;background:linear-gradient(180deg,#8a5a00,#e8a93a 55%,#b9771a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(255,255,255,.8))}
+.spark{position:absolute;z-index:1;pointer-events:none;border-radius:2px;transform:rotate(45deg);background:#fff6c8;box-shadow:0 0 10px #ffd96a}
+.node .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.node .ico{position:absolute;right:-8px;bottom:-6px;font-size:22px;background:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.node .disc{overflow:visible}
+.node.locked .thumb{filter:grayscale(1) blur(1px);opacity:.6}
+.node .num{z-index:2}.node .st{z-index:2}
+.map{overflow:hidden}
+.lumi-marker{position:absolute;width:64px;transform:translateX(-50%);z-index:5;pointer-events:none}
+.lumi-marker .dove{width:64px}
+.flystar{position:fixed;z-index:70;font-size:26px;pointer-events:none;translate:-50% -50%}
+.burst.fixed{position:fixed;z-index:70}
+.scene.has-img{transform-style:preserve-3d;perspective:900px}
+.cert{overflow:hidden}
+.cert-shine{position:absolute;top:0;bottom:0;width:40%;left:0;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,230,150,.45),transparent)}
 .langpick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
 .langpick button{background:#fff;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 4px 0 #e2d6bd;border:3px solid transparent;min-width:120px}
 .langpick button.on{border-color:var(--ink)}
@@ -556,7 +577,7 @@ const fresh = () => ({ lang: null, done: {}, points: 0, finalScore: null, name: 
 let S = fresh();
 try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-if (!S.lang) { const n = (navigator.language || 'de').slice(0, 2); S.lang = n === 'uk' || n === 'ru' ? 'uk' : n === 'en' ? 'en' : 'de'; }
+S.lang = 'de'; // the game always opens in German; the switcher changes it for the current visit
 const t = (k) => UI[S.lang][k];
 const tx = (o) => o[S.lang];
 let view = { name: 'start' };
@@ -619,6 +640,59 @@ function sceneFx(scene, sl) {
       setTimeout(() => b.remove(), 750);
     }
   });
+}
+// twinkling golden sparkles over any element (start screen, certificate)
+function sparkles(host, n) {
+  if (!host || !M) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'); s.className = 'spark';
+    s.style.left = rnd(2, 98) + '%'; s.style.top = rnd(2, 98) + '%';
+    const z = rnd(4, 10); s.style.width = s.style.height = z + 'px';
+    host.appendChild(s);
+    anim(s, { opacity: [0, 1, 0], scale: [.2, 1.3, .2], rotate: [0, 90] }, { duration: rnd(1.6, 3.2), delay: rnd(0, 3), repeat: Infinity, ease: 'easeInOut' });
+  }
+}
+// a star flies from the clicked answer to the points counter in the header, which then counts up
+function flyStar(fromEl, pts) {
+  const target = $('#pts'); if (!fromEl || !target || !M) return;
+  const a = fromEl.getBoundingClientRect(), b = target.getBoundingClientRect();
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('div'); s.className = 'flystar'; s.textContent = '⭐';
+    s.style.left = (a.left + a.width / 2) + 'px'; s.style.top = (a.top + a.height / 2) + 'px';
+    document.body.appendChild(s);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    anim(s, { x: [0, dx * .4 + rnd(-40, 40), dx], y: [0, dy * .4 - 80, dy], scale: [.6, 1.6, .7], opacity: [1, 1, 0] }, { duration: .9, delay: i * .12, ease: 'easeInOut' });
+    setTimeout(() => s.remove(), 1200);
+  }
+  const cur = parseInt(target.textContent.replace(/\D/g, ''), 10) || 0; // the header shows the running total during a quiz
+  setTimeout(() => { anim(target, { scale: [1, 1.35, 1] }, { type: 'spring', bounce: .6, duration: .5 }); countUp(target, cur, cur + pts, '⭐ '); }, 850);
+}
+// a ring of light bursting out of an element (correct answers)
+function burstAt(el) {
+  if (!el || !M) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('i'); b.className = 'burst fixed';
+    b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height / 2) + 'px';
+    b.style.background = ['#ffd54f', '#2e9e6b', '#5b7cfa', '#f06292'][i % 4];
+    document.body.appendChild(b);
+    const a = (i / 14) * Math.PI * 2, dist = rnd(50, 110);
+    anim(b, { x: [0, Math.cos(a) * dist], y: [0, Math.sin(a) * dist], opacity: [1, 0], scale: [1.2, .2] }, { duration: .8, ease: 'easeOut' });
+    setTimeout(() => b.remove(), 850);
+  }
+}
+function countUp(el, from, to, prefix = '') {
+  if (!M || !el) { if (el) el.textContent = prefix + to; return; }
+  M.animate(from, to, { duration: .8, ease: 'easeOut', onUpdate: v => { el.textContent = prefix + Math.round(v); } });
+}
+// gentle 3D tilt of the illustration under the finger / mouse
+function tilt(el) {
+  if (!el || !M) return;
+  el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    anim(el, { rotateY: px * 8, rotateX: -py * 6 }, { duration: .4, ease: 'easeOut' });
+  });
+  el.addEventListener('pointerleave', () => anim(el, { rotateY: 0, rotateX: 0 }, { duration: .6, ease: 'easeOut' }));
 }
 // narration text fades in word by word, like it is being told
 function revealWords(el) {
@@ -686,10 +760,17 @@ function render() {
 
 /* ---------- START ---------- */
 function rStart() {
+  const bg = ASSETS.img?.l2_5 || ASSETS.img?.l1_2;
   app.innerHTML = `<section class="hero">
-    ${DOVE}
-    <h1>Bibel-Quest</h1>
-    <p class="sub">${t('tagline')}</p>
+    <div class="hero-stage">
+      ${bg ? `<img class="hero-bg" src="${bg}" alt="">` : ''}
+      <div class="hero-rays"></div><div class="hero-shade"></div>
+      <div class="hero-in">
+        ${DOVE}
+        <h1 class="hero-title">${[...'Bibel-Quest'].map(c => `<span>${c}</span>`).join('')}</h1>
+        <p class="sub">${t('tagline')}</p>
+      </div>
+    </div>
     <div class="langpick">
       ${[['de', '🇩🇪', 'Deutsch'], ['en', '🇬🇧', 'English'], ['uk', '🇺🇦', 'Українська']].map(([l, f, n]) => `<button data-l="${l}" class="${l === S.lang ? 'on' : ''}"><span class="fl">${f}</span>${n}</button>`).join('')}
     </div>
@@ -698,8 +779,13 @@ function rStart() {
   </section>`;
   $('.langpick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.l; save(); render(); });
   $('#go').onclick = () => go('map');
-  anim($('.hero .dove'), { y: [-30, 0], rotate: [-10, 0] }, { type: 'spring', bounce: .5, duration: .8 });
-  anim($$('.langpick button'), { y: [20, 0], opacity: [0, 1] }, { delay: stag(.08) });
+  anim($('.hero .dove'), { x: [-260, 0], y: [-80, 0], rotate: [-25, 0], scale: [.5, 1] }, { type: 'spring', bounce: .35, duration: 1.2 });
+  anim($$('.hero-title span'), { y: [40, 0], opacity: [0, 1], rotate: [-12, 0] }, { delay: stag(.05, { startDelay: .3 }), type: 'spring', bounce: .5 });
+  anim($('.hero-bg'), { scale: [1.18, 1.05] }, { duration: 12, ease: 'easeOut' });
+  anim($('.hero-rays'), { rotate: [0, 360] }, { duration: 60, repeat: Infinity, ease: 'linear' });
+  sparkles($('.hero-stage'), 22);
+  anim($$('.langpick button'), { y: [20, 0], opacity: [0, 1] }, { delay: stag(.08, { startDelay: .6 }) });
+  anim($('#go'), { scale: [1, 1.06, 1] }, { duration: 1.6, repeat: Infinity, delay: 1.5, ease: 'easeInOut' });
 }
 
 /* ---------- MAP ---------- */
@@ -710,7 +796,7 @@ function rMap() {
   const entries = [{ k: 'banner', key: 'ot' }];
   LESSONS.forEach((l, i) => { if (l.nt && !LESSONS[i - 1].nt) { entries.push({ k: 'banner', key: 'bridge' }); entries.push({ k: 'banner', key: 'nt' }); } entries.push({ k: 'lesson', l, i }); });
   entries.push({ k: 'final' }, { k: 'cert' });
-  const xs = [.5, .76, .5, .24];
+  const xs = [.5, .72, .5, .28]; // not closer to the edge: labels are 150px wide
   let y = 40, ni = 0, ntStart = 0; const pts = [];
   const html = entries.map(e => {
     if (e.k === 'banner') {
@@ -727,7 +813,8 @@ function rMap() {
       else if (S.done[l.id]) { cls = 'done'; act = `lesson:${i}`; extra = `<span class="st">${'⭐'.repeat(S.done[l.id].stars)}</span>`; }
       else if (isOpen(i)) { cls = 'cur'; act = `lesson:${i}`; }
       else { cls = 'locked'; act = 'locked'; }
-      disc = l.icon;
+      const th = l.full && ASSETS.img?.[`${l.id}_0`];
+      disc = th ? `<img class="thumb" src="${th}" alt=""><span class="ico">${l.icon}</span>` : l.icon;
     } else if (e.k === 'final') {
       disc = '🏆'; lbl = t('final'); act = finalOpen() ? 'final' : 'finallocked';
       cls = S.finalScore >= PASS ? 'done' : finalOpen() ? 'cur' : 'locked';
@@ -751,7 +838,22 @@ function rMap() {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
   let d = `M ${pts[0][0] * W} ${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const my = (y0 + y1) / 2; d += ` C ${x0 * W} ${my}, ${x1 * W} ${my}, ${x1 * W} ${y1}`; }
-  svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--line)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  // progress path: the travelled part of the road is painted gold up to the current station
+  const curIdx = [...mapEl.querySelectorAll('.node')].findIndex(n => n.classList.contains('cur'));
+  const doneUpTo = curIdx < 0 ? pts.length - 1 : curIdx;
+  let dDone = `M ${pts[0][0] * W} ${pts[0][1]}`;
+  for (let i = 1; i <= doneUpTo; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const my = (y0 + y1) / 2; dDone += ` C ${x0 * W} ${my}, ${x1 * W} ${my}, ${x1 * W} ${y1}`; }
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--line)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
+    + (doneUpTo > 0 ? `<path id="donepath" d="${dDone}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>` : '');
+  const dp = $('#donepath'); if (dp) anim(dp, { strokeDashoffset: [1, 0] }, { duration: 1.6, delay: .3, ease: 'easeInOut' });
+  // Lumi flies along the map to the current station
+  if (curIdx >= 0) {
+    const marker = document.createElement('div'); marker.className = 'lumi-marker'; marker.innerHTML = DOVE;
+    const [cx, cy] = pts[curIdx]; marker.style.left = (cx * 100) + '%'; marker.style.top = (cy - 70) + 'px';
+    mapEl.appendChild(marker);
+    anim(marker, { y: [-160, 0], x: [-80, 0], opacity: [0, 1], rotate: [-20, 0] }, { duration: 1.4, delay: .8, type: 'spring', bounce: .3 });
+    anim(marker, { y: [0, -8] }, { duration: 1.4, delay: 2.4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
+  }
   $$('.deco').forEach((el, i) => anim(el, { x: [0, i % 2 ? -40 : 40], y: [0, -8] }, { duration: 6 + i, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }));
   anim($$('.node'), { scale: [.4, 1], opacity: [0, 1] }, { delay: stag(.04), type: 'spring', bounce: .5, duration: .5 });
   mapEl.addEventListener('click', e => {
@@ -799,6 +901,7 @@ function rLesson() {
     anim(im, { scale: [1.14, 1.03], x: k % 2 ? ['-3%', '1%'] : ['3%', '-1%'] }, { duration: 7, ease: 'easeOut' });
     anim(im, { scale: [1.03, 1.07], y: ['0%', '-1.5%'] }, { delay: 7, duration: 9, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
     sceneFx(scene, sl);
+    tilt(scene);
   } else anim($('#emo'), { scale: [.3, 1.08, 1], rotate: [-12, 0] }, { duration: .7 });
   revealWords($('#say'));
   hop();
@@ -832,7 +935,7 @@ function rQuiz() {
       const b = e.target.closest('.opt'); if (!b || b.disabled) return;
       if (+b.dataset.j === q.c) {
         b.classList.add('ok'); $$('.opt').forEach(o => { o.disabled = true; if (o !== b) o.classList.add('dim'); });
-        const p = tries === 0 ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`);
+        const p = tries === 0 ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt(b);
         anim(b, { scale: [1, 1.05, 1] }, { duration: .35 }); finish();
       } else {
         tries++; view.mistakes++; b.classList.add('bad'); b.disabled = true;
@@ -852,7 +955,7 @@ function rQuiz() {
         const s = $('#s' + step); s.textContent = tx(q.items[step]); s.classList.add('f');
         anim(s, { scale: [.5, 1] }, { type: 'spring', bounce: .5 });
         b.disabled = true; b.classList.add('ok', 'dim'); step++;
-        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); finish(); }
+        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt($('.slots')); finish(); }
       } else {
         miss++; view.mistakes++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         say(t('wrong'));
@@ -878,12 +981,14 @@ function rResult() {
     <div style="font-size:56px">${l.icon}</div>
     <h2 style="font-size:30px">${t('lessonDone')}</h2>
     <div class="stars">${[1, 2, 3].map(s => `<span class="${s <= view.stars ? '' : 'off'}">⭐</span>`).join('')}</div>
-    <div class="big-num">+${view.pts} <span style="font-size:20px" class="muted">${t('points')}</span></div>
+    <div class="big-num">+<span id="cnt">0</span> <span style="font-size:20px" class="muted">${t('points')}</span></div>
     <div style="margin:18px 0;text-align:left">${narr(tx(l.takeaway))}</div>
     <div class="row" style="justify-content:center;flex-wrap:wrap">
       <button class="btn sec" id="again">↺ ${t('again')}</button>
       <button class="btn" id="map">${t('toMap')} 🗺️</button></div></div>`;
   anim($$('.stars span:not(.off)'), { scale: [0, 1.4, 1], rotate: [-90, 0] }, { delay: stag(.25), duration: .6 });
+  setTimeout(() => countUp($('#cnt'), 0, view.pts), 500);
+  anim($('.card'), { y: [40, 0], scale: [.92, 1] }, { type: 'spring', bounce: .4, duration: .7 });
   $('#again').onclick = () => go('lesson', { i: view.i, slide: 0 });
   $('#map').onclick = () => go('map');
   if (view.stars === 3) confetti(30);
@@ -940,7 +1045,7 @@ function rCert() {
     <label class="no-print" style="font-weight:800;display:block;margin-bottom:6px">${t('yourName')}</label>
     <input class="nameinput no-print" id="nm" maxlength="40" placeholder="${t('namePh')}" value="${esc(S.name)}">
     <div class="cert" id="cert">
-      <div class="seal">🕊️</div>
+      <div class="seal">🕊️</div><div class="cert-shine"></div>
       <h1>${t('cert')}</h1>
       <div class="muted" style="font-weight:800">${t('certLine1')}</div>
       <div class="nm" id="nmOut"></div>
@@ -956,6 +1061,9 @@ function rCert() {
   $('#m').onclick = () => go('map');
   $('#p').onclick = () => window.print();
   anim($('#cert'), { scale: [.7, 1], rotate: [-4, 0], opacity: [0, 1] }, { type: 'spring', bounce: .35, duration: .8 });
+  anim($('.cert-shine'), { x: ['-150%', '250%'] }, { duration: 2.2, delay: 1, repeat: Infinity, repeatDelay: 3.5, ease: 'easeInOut' });
+  anim($('.cert .seal'), { rotate: [0, -8, 8, 0], scale: [1, 1.12, 1] }, { duration: 2.4, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' });
+  sparkles($('#cert'), 14);
   confetti(50);
 }
 
