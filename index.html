@@ -50,7 +50,9 @@ main{padding:20px 0 120px}
 .hero .sub{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .hero .dove{width:150px;margin:0 auto}
 .hero-stage{position:relative;border-radius:28px;overflow:hidden;padding:34px 16px 30px;margin:0 -4px 6px;box-shadow:var(--shadow);background:linear-gradient(160deg,#ffe9b8,#bfe4ff)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(1.1);opacity:.85}
+.hero-dove{position:absolute;left:50%;top:10px;height:290px;width:auto;translate:-50% 0;z-index:1;border-radius:24px;-webkit-mask:radial-gradient(ellipse 60% 62% at 50% 48%,#000 55%,transparent 80%);mask:radial-gradient(ellipse 60% 62% at 50% 48%,#000 55%,transparent 80%)}
+.hero-rays{z-index:0}.hero-shade{z-index:1}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,235,.35),rgba(255,250,235,.82) 70%)}
 .hero-rays{position:absolute;left:50%;top:30%;width:180%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.32) 0 8deg,transparent 8deg 22deg);mask:radial-gradient(circle,#000 10%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%)}
 .hero-in{position:relative;z-index:2}
@@ -140,10 +142,10 @@ main{padding:20px 0 120px}
 .helpbtn[disabled]{pointer-events:none}
 .opt.removed{opacity:.25;text-decoration:line-through;pointer-events:none}
 .opt.hinted{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,169,58,.35),0 4px 0 #e2d6bd}
-.hero-stage{min-height:340px}
+.hero-stage{min-height:420px}
 .hero-shade{background:linear-gradient(180deg,rgba(255,250,235,0) 35%,rgba(255,250,235,.88) 82%)}
-.hero-in{padding-top:190px}
-@media (max-width:520px){.helper-dove,.helper-dove .dove{width:104px}.hero-in{padding-top:150px}}
+.hero-in{padding-top:300px}
+@media (max-width:520px){.helper-dove,.helper-dove .dove{width:104px}.hero-in{padding-top:250px}.hero-dove{height:240px}}
 .dove .eye-happy,.dove .brow{display:none}
 .dove.happy .eye{display:none}.dove.happy .eye-happy{display:block}
 .dove.think .brow{display:block}.dove.think .eye{translate:1px -2px}
@@ -919,7 +921,7 @@ function rStart() {
   const bg = 'assets/img/lumi.jpg';
   app.innerHTML = `<section class="hero">
     <div class="hero-stage">
-      ${bg ? `<img class="hero-bg" src="${bg}" alt="">` : ''}
+      ${bg ? `<img class="hero-bg" src="${bg}" alt=""><img class="hero-dove" src="${bg}" alt="">` : ''}
       <div class="hero-rays"></div><div class="hero-shade"></div>
       <div class="hero-in">
         <h1 class="hero-title">${[...'Bibel-Quest'].map(c => `<span>${c}</span>`).join('')}</h1>
@@ -934,10 +936,10 @@ function rStart() {
   </section>`;
   $('.langpick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.l; save(); render(); });
   $('#go').onclick = () => go('map');
-  anim($('.hero-bg'), { y: ['0%', '-2.5%'], rotate: [0, -.6] }, { duration: 3.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut', delay: 1 });
+  anim($('.hero-dove'), { y: [0, -10], rotate: [0, -1.2] }, { duration: 3.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut', delay: 1 });
   anim($('.hero-stage'), { opacity: [0, 1], scale: [.96, 1] }, { duration: .8 });
   anim($$('.hero-title span'), { y: [40, 0], opacity: [0, 1], rotate: [-12, 0] }, { delay: stag(.05, { startDelay: .3 }), type: 'spring', bounce: .5 });
-  anim($('.hero-bg'), { scale: [1.22, 1.06] }, { duration: 6, ease: 'easeOut' });
+  anim($('.hero-bg'), { scale: [1.35, 1.2] }, { duration: 8, ease: 'easeOut' }); anim($('.hero-dove'), { scale: [.7, 1], opacity: [0, 1] }, { type: 'spring', bounce: .35, duration: 1.2 });
   anim($('.hero-rays'), { rotate: [0, 360] }, { duration: 60, repeat: Infinity, ease: 'linear' });
   sparkles($('.hero-stage'), 22);
   anim($$('.langpick button'), { y: [20, 0], opacity: [0, 1] }, { delay: stag(.08, { startDelay: .6 }) });
