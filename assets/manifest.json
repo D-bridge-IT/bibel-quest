@@ -150,7 +150,20 @@
    "ui_hello": "assets/audio/de/ui_hello.mp3",
    "ui_mapHello": "assets/audio/de/ui_mapHello.mp3",
    "ui_finalIntro": "assets/audio/de/ui_finalIntro.mp3",
-   "ui_certReady": "assets/audio/de/ui_certReady.mp3"
+   "ui_certReady": "assets/audio/de/ui_certReady.mp3",
+   "l1_fact": "assets/audio/de/l1_fact.mp3",
+   "l2_fact": "assets/audio/de/l2_fact.mp3",
+   "l3_fact": "assets/audio/de/l3_fact.mp3",
+   "l4_fact": "assets/audio/de/l4_fact.mp3",
+   "l5_fact": "assets/audio/de/l5_fact.mp3",
+   "l6_fact": "assets/audio/de/l6_fact.mp3",
+   "l7_fact": "assets/audio/de/l7_fact.mp3",
+   "l8_fact": "assets/audio/de/l8_fact.mp3",
+   "l9_fact": "assets/audio/de/l9_fact.mp3",
+   "l10_fact": "assets/audio/de/l10_fact.mp3",
+   "l11_fact": "assets/audio/de/l11_fact.mp3",
+   "l12_fact": "assets/audio/de/l12_fact.mp3",
+   "ui_helpSay": "assets/audio/de/ui_helpSay.mp3"
   },
   "en": {
    "l1_0": "assets/audio/en/l1_0.mp3",
@@ -228,7 +241,20 @@
    "ui_hello": "assets/audio/en/ui_hello.mp3",
    "ui_mapHello": "assets/audio/en/ui_mapHello.mp3",
    "ui_finalIntro": "assets/audio/en/ui_finalIntro.mp3",
-   "ui_certReady": "assets/audio/en/ui_certReady.mp3"
+   "ui_certReady": "assets/audio/en/ui_certReady.mp3",
+   "l1_fact": "assets/audio/en/l1_fact.mp3",
+   "l2_fact": "assets/audio/en/l2_fact.mp3",
+   "l3_fact": "assets/audio/en/l3_fact.mp3",
+   "l4_fact": "assets/audio/en/l4_fact.mp3",
+   "l5_fact": "assets/audio/en/l5_fact.mp3",
+   "l6_fact": "assets/audio/en/l6_fact.mp3",
+   "l7_fact": "assets/audio/en/l7_fact.mp3",
+   "l8_fact": "assets/audio/en/l8_fact.mp3",
+   "l9_fact": "assets/audio/en/l9_fact.mp3",
+   "l10_fact": "assets/audio/en/l10_fact.mp3",
+   "l11_fact": "assets/audio/en/l11_fact.mp3",
+   "l12_fact": "assets/audio/en/l12_fact.mp3",
+   "ui_helpSay": "assets/audio/en/ui_helpSay.mp3"
   },
   "uk": {
    "l1_0": "assets/audio/uk/l1_0.mp3",
@@ -306,7 +332,20 @@
    "ui_hello": "assets/audio/uk/ui_hello.mp3",
    "ui_mapHello": "assets/audio/uk/ui_mapHello.mp3",
    "ui_finalIntro": "assets/audio/uk/ui_finalIntro.mp3",
-   "ui_certReady": "assets/audio/uk/ui_certReady.mp3"
+   "ui_certReady": "assets/audio/uk/ui_certReady.mp3",
+   "l1_fact": "assets/audio/uk/l1_fact.mp3",
+   "l2_fact": "assets/audio/uk/l2_fact.mp3",
+   "l3_fact": "assets/audio/uk/l3_fact.mp3",
+   "l4_fact": "assets/audio/uk/l4_fact.mp3",
+   "l5_fact": "assets/audio/uk/l5_fact.mp3",
+   "l6_fact": "assets/audio/uk/l6_fact.mp3",
+   "l7_fact": "assets/audio/uk/l7_fact.mp3",
+   "l8_fact": "assets/audio/uk/l8_fact.mp3",
+   "l9_fact": "assets/audio/uk/l9_fact.mp3",
+   "l10_fact": "assets/audio/uk/l10_fact.mp3",
+   "l11_fact": "assets/audio/uk/l11_fact.mp3",
+   "l12_fact": "assets/audio/uk/l12_fact.mp3",
+   "ui_helpSay": "assets/audio/uk/ui_helpSay.mp3"
   }
  }
 }
