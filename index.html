@@ -730,7 +730,7 @@ function sceneFx(scene, sl) {
   });
 }
 // Lumi the helper: flies in over the quiz, calms the child, gives the hint and points at the help on screen
-function lumiHelp(hint, extra, target, onArrive) {
+function lumiHelp(hint, extra, target, onArrive, hintKey, extraKey) {
   $$('.helper').forEach(h => h.remove());
   const h = document.createElement('div'); h.className = 'helper';
   h.innerHTML = `<div class="helper-dove">${DOVE}</div><div class="helper-bubble"><b>${t('helpSay')}</b>${hint ? `<div>💡 ${hint}</div>` : ''}${extra ? `<div class="muted">${extra}</div>` : ''}<button class="btn sec helper-ok">${t('helpThanks')} 💛</button></div>`;
@@ -744,7 +744,7 @@ function lumiHelp(hint, extra, target, onArrive) {
     setTimeout(() => { dove.classList.remove('fly'); anim(h.querySelector('.helper-dove'), { y: [0, -10] }, { duration: 1.3, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }); onArrive && onArrive(); }, 1100);
   }
   if (target) setTimeout(() => { target.classList.add('hinted'); anim(target, { scale: [1, 1.08, 1] }, { duration: .7, repeat: 2 }); }, 1200);
-  speak(t('helpSay') + (hint ? ' ' + hint : ''), hint ? null : 'ui_helpSay', () => dove.classList.remove('talk'));
+  speakSeq([{ text: t('helpSay'), key: 'ui_helpSay' }, { text: hint, key: hintKey }, { text: extra, key: extraKey }], () => dove.classList.remove('talk'));
   const ttl = setTimeout(close, 14000);
   function close() {
     clearTimeout(ttl); if (!h.isConnected) return; hush(); dove.classList.add('fly');
@@ -891,6 +891,11 @@ function chrome() {
 $('#langbar').addEventListener('click', e => { const l = e.target.dataset.l; if (!l) return; S.lang = l; save(); hush(); render(); });
 
 $('#voice').addEventListener('click', () => { S.autoVoice = !S.autoVoice; save(); chrome(); if (!S.autoVoice) hush(); toast(S.autoVoice ? '🔊 Lumi liest vor' : '🔇'); });
+function speakSeq(list, onDone) {
+  const items = list.filter(x => x && x.text);
+  const step = (i) => { if (i >= items.length) { onDone && onDone(); return; } speak(items[i].text, items[i].key, () => setTimeout(() => step(i + 1), 180)); };
+  step(0);
+}
 const autoSay = (text, key, onDone) => { if (S.autoVoice) { const tok = speakTok; setTimeout(() => { if (tok === speakTok) speak(text, key, onDone); }, 450); } };
 
 function toast(msg) {
@@ -1088,7 +1093,10 @@ function rQuiz() {
   const next = $('#next');
   const finish = () => { next.style.visibility = 'visible'; anim(next, { scale: [.6, 1] }, { type: 'spring', bounce: .6 }); };
   next.onclick = () => view.qi + 1 < qs.length ? go('quiz', { ...view, qi: view.qi + 1 }) : endLesson();
-  const praise = () => { const c = t('correct'); return '🎉 ' + c[Math.floor(Math.random() * c.length)]; };
+  let praiseIdx = 0;
+  const praise = () => { const c = t('correct'); praiseIdx = Math.floor(Math.random() * c.length); return '🎉 ' + c[praiseIdx]; };
+  const sayPraise = () => { if (S.autoVoice) speak(t('correct')[praiseIdx], 'ui_correct' + praiseIdx); };
+  const sayComfort = () => { if (S.autoVoice) speak(t('wrong'), 'ui_wrong'); };
   let helped = false, closeHelp = null;
   const helpBtn = $('#help');
   anim(helpBtn, { y: [10, 0], opacity: [0, 1] }, { delay: .5, duration: .4 });
@@ -1101,10 +1109,10 @@ function rQuiz() {
         if (!cut || cut.disabled) return;
         cut.disabled = true; cut.classList.add('removed');
         anim(cut, { opacity: [1, .25], x: [0, 14, 0], scale: [1, .96] }, { duration: .6 });
-      });
+      }, `${l.id}_h${view.qi}`, cut ? 'ui_helpCut' : null);
     } else {
       const nextItem = $$('.opt').find(o => !o.disabled && +o.dataset.j === stepRef());
-      closeHelp = lumiHelp('', t('helpNext'), nextItem);
+      closeHelp = lumiHelp('', t('helpNext'), nextItem, null, null, 'ui_helpNext');
     }
     if (!auto) view.mistakes++; // asking for help costs one star step, like a mistake
   };
@@ -1120,13 +1128,13 @@ function rQuiz() {
       const b = e.target.closest('.opt'); if (!b || b.disabled) return;
       if (+b.dataset.j === q.c) {
         b.classList.add('ok'); $$('.opt').forEach(o => { o.disabled = true; if (o !== b) o.classList.add('dim'); });
-        const p = tries === 0 && !helped ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt(b); lumi('happy'); closeHelp && closeHelp(); helpBtn.style.visibility = 'hidden';
+        const p = tries === 0 && !helped ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt(b); lumi('happy'); closeHelp && closeHelp(); helpBtn.style.visibility = 'hidden'; sayPraise();
         anim(b, { scale: [1, 1.05, 1] }, { duration: .35 }); finish();
       } else {
         tries++; view.mistakes++; lumi('think', 2600); b.classList.add('bad'); b.disabled = true;
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         say(`${t('wrong')}<br><span class="muted">💡 ${t('hint')}: ${tx(q.h)}</span>`);
-        if (tries === 1) setTimeout(() => giveHelp(true), 700);
+        if (tries === 1 && !helped) setTimeout(() => giveHelp(true), 700); else sayComfort();
       }
     });
   } else {
@@ -1142,12 +1150,12 @@ function rQuiz() {
         const s = $('#s' + step); s.textContent = tx(q.items[step]); s.classList.add('f');
         anim(s, { scale: [.5, 1] }, { type: 'spring', bounce: .5 });
         b.disabled = true; b.classList.add('ok', 'dim'); step++;
-        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt($('.slots')); lumi('happy'); closeHelp && closeHelp(); helpBtn.style.visibility = 'hidden'; finish(); }
+        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt($('.slots')); lumi('happy'); closeHelp && closeHelp(); helpBtn.style.visibility = 'hidden'; sayPraise(); finish(); }
         else $$('.opt.hinted').forEach(o => o.classList.remove('hinted'));
       } else {
         miss++; view.mistakes++; lumi('think', 2000); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         say(t('wrong'));
-        if (miss === 2) setTimeout(() => giveHelp(true), 600);
+        if (miss === 2 && !helped) setTimeout(() => giveHelp(true), 600); else sayComfort();
       }
     });
   }
