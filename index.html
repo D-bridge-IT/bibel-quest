@@ -140,6 +140,8 @@ main{padding:20px 0 120px}
 .helpbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px 6px 6px;border-radius:999px;background:#fff6dd;border:2px solid var(--gold2);font-weight:900;color:#8a5a00;box-shadow:0 3px 0 #ecd9a6}
 .helpbtn .hb-dove{width:40px;display:inline-block}.helpbtn .hb-dove .dove{width:40px}
 .helpbtn[disabled]{pointer-events:none}
+.q{display:flex;gap:10px;align-items:flex-start}
+.qspk{flex:none;width:40px;height:40px;border-radius:12px;background:#fff6dd;border:2px solid var(--gold2);font-size:18px;box-shadow:0 3px 0 #ecd9a6}
 .opt.removed{opacity:.25;text-decoration:line-through;pointer-events:none}
 .opt.hinted{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,169,58,.35),0 4px 0 #e2d6bd}
 .hero-stage{min-height:420px}
@@ -1084,13 +1086,17 @@ function rQuiz() {
   app.innerHTML = `
     <div class="lhead"><button class="x" id="x">✕</button><div><h2>${l.icon} ${tx(l.title)}</h2><div class="ref">${t('question')} ${view.qi + 1} ${t('of')} ${qs.length}</div></div></div>
     <div class="bar"><i style="width:${(view.qi / qs.length) * 100}%"></i></div>
-    <div class="q">${tx(q.q)}</div>
+    <div class="q"><button class="qspk" id="qspk" title="🔊">🔊</button><span>${tx(q.q)}</span></div>
     <div id="qbody"></div>
     <button class="helpbtn" id="help"><span class="hb-dove">${DOVE}</span> ${t('helpBtn')}</button>
     <div class="feedback">${narr(q.type === 'order' ? t('orderHint') : '🤔')}</div>
     <div class="controls" style="justify-content:flex-end"><button class="btn" id="next" style="visibility:hidden">${t('next')} ▶</button></div>`;
   $('#x').onclick = () => go('map');
   const next = $('#next');
+  const qkey = `${l.id}_q${view.qi}`;
+  $('#qspk').onclick = () => speak(tx(q.q), qkey);
+  autoSay(tx(q.q), qkey);
+  anim($('.q'), { y: [12, 0], opacity: [0, 1] }, { duration: .4 });
   const finish = () => { next.style.visibility = 'visible'; anim(next, { scale: [.6, 1] }, { type: 'spring', bounce: .6 }); };
   next.onclick = () => view.qi + 1 < qs.length ? go('quiz', { ...view, qi: view.qi + 1 }) : endLesson();
   let praiseIdx = 0;
@@ -1223,9 +1229,12 @@ function rFinal() {
   const order = shuffle(q.o.map((_, j) => j));
   app.innerHTML = `<div class="lhead"><button class="x" id="x">✕</button><div><h2>🏆 ${t('final')}</h2><div class="ref">${t('question')} ${view.qi + 1} ${t('of')} ${FINAL_N}</div></div></div>
     <div class="bar"><i style="width:${(view.qi / FINAL_N) * 100}%;background:var(--gold)"></i></div>
-    <div class="q">${tx(q.q)}</div>
+    <div class="q"><button class="qspk" id="qspk" title="🔊">🔊</button><span>${tx(q.q)}</span></div>
     <div class="opts">${order.map((j, n) => `<button class="opt" data-j="${j}"><span class="k">${'ABC'[n]}</span>${tx(q.o[j])}</button>`).join('')}</div>`;
   $('#x').onclick = () => go('map');
+  const fkey = `final_${view.order[view.qi]}`;
+  $('#qspk').onclick = () => speak(tx(q.q), fkey);
+  autoSay(tx(q.q), fkey);
   anim($$('.opt'), { x: [-20, 0], opacity: [0, 1] }, { delay: stag(.07) });
   $('.opts').addEventListener('click', e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
