@@ -120,6 +120,55 @@ main{padding:20px 0 120px}
 .glint{position:absolute;top:0;bottom:0;width:35%;pointer-events:none;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent)}
 .burst{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff3b0;box-shadow:0 0 12px #ffd54f;pointer-events:none;z-index:3}
 .bubble .w{display:inline-block}
+.dove{overflow:visible}
+.dove .wing-f{transform-box:view-box;transform-origin:104px 86px;animation:flapF 2.6s infinite ease-in-out}
+.dove .wing-b{transform-box:view-box;transform-origin:114px 76px;animation:flapB 2.6s infinite ease-in-out}
+@keyframes flapF{0%,62%,100%{rotate:0deg;scale:1 1}74%{rotate:-46deg;scale:.94 .8}86%{rotate:6deg}}
+@keyframes flapB{0%,62%,100%{rotate:0deg}74%{rotate:-30deg}86%{rotate:4deg}}
+.dove.fly .wing-f,.dove.fly .wing-b{animation-duration:.42s}
+.dove.fly .wing-f{animation-name:flapFastF}.dove.fly .wing-b{animation-name:flapFastB}
+@keyframes flapFastF{0%,100%{rotate:0deg}50%{rotate:-52deg;scale:.94 .78}}
+@keyframes flapFastB{0%,100%{rotate:0deg}50%{rotate:-34deg}}
+.helper{position:fixed;right:max(12px,calc(50vw - 380px));bottom:16px;z-index:75;display:flex;align-items:flex-end;gap:8px;max-width:min(560px,calc(100vw - 24px));pointer-events:none}
+.helper-dove{width:150px;flex:none}
+.helper-dove .dove{width:150px;filter:drop-shadow(0 10px 18px rgba(43,35,80,.25))}
+.helper-bubble{pointer-events:auto;background:#fffdf4;border:3px solid var(--gold2);border-radius:22px;padding:14px 16px;font-weight:800;line-height:1.45;box-shadow:var(--shadow);display:grid;gap:6px;order:-1}
+.helper-bubble b{color:#8a5a00;font-size:18px}
+.helper-ok{justify-self:start;padding:8px 14px;font-size:15px}
+.helpbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px 6px 6px;border-radius:999px;background:#fff6dd;border:2px solid var(--gold2);font-weight:900;color:#8a5a00;box-shadow:0 3px 0 #ecd9a6}
+.helpbtn .hb-dove{width:40px;display:inline-block}.helpbtn .hb-dove .dove{width:40px}
+.helpbtn[disabled]{pointer-events:none}
+.opt.removed{opacity:.25;text-decoration:line-through;pointer-events:none}
+.opt.hinted{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,169,58,.35),0 4px 0 #e2d6bd}
+.hero-stage{min-height:340px}
+.hero-shade{background:linear-gradient(180deg,rgba(255,250,235,0) 35%,rgba(255,250,235,.88) 82%)}
+.hero-in{padding-top:190px}
+@media (max-width:520px){.helper-dove,.helper-dove .dove{width:104px}.hero-in{padding-top:150px}}
+.dove .eye-happy,.dove .brow{display:none}
+.dove.happy .eye{display:none}.dove.happy .eye-happy{display:block}
+.dove.think .brow{display:block}.dove.think .eye{translate:1px -2px}
+.dove .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.4s infinite}
+@keyframes blink{0%,93%,100%{scale:1 1}96.5%{scale:1 .08}}
+.dove .beak-low{transform-box:fill-box;transform-origin:0 0}
+.dove.talk .beak-low{animation:beak .26s infinite alternate ease-in-out}
+@keyframes beak{to{rotate:24deg}}
+.dove .tail{transform-box:fill-box;transform-origin:100% 50%;animation:wag 2.8s infinite ease-in-out}
+@keyframes wag{50%{rotate:-7deg}}
+.dove .glow{opacity:0;transition:opacity .4s}.dove.happy .glow,.dove.talk .glow{opacity:1}
+.wave{position:absolute;left:0;width:calc(100% + 170px);height:30px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30'%3E%3Cpath d='M0 14 Q40 0 80 14 T160 14 V30 H0Z' fill='%23dff3ff'/%3E%3C/svg%3E") repeat-x}
+.shoot{position:absolute;left:8%;top:10%;width:70px;height:2px;z-index:1;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);rotate:22deg;box-shadow:0 0 8px #fff}
+.fireglow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 60% 60%,rgba(255,150,40,.5),transparent 60%);mix-blend-mode:screen}
+.cloud{position:absolute;width:120px;height:34px;z-index:1;pointer-events:none;border-radius:40px;background:rgba(255,255,255,.75);filter:blur(5px);box-shadow:34px -12px 0 6px rgba(255,255,255,.7),70px 2px 0 2px rgba(255,255,255,.6)}
+.bird{position:absolute;width:34px;z-index:1;pointer-events:none}
+.warp{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff3c9,#f3c35a 35%,#5b4bb0 75%,#2b2350)}
+.warp-rays{position:absolute;width:220vmax;aspect-ratio:1;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.28) 0 6deg,transparent 6deg 18deg)}
+.warp-in{position:relative;text-align:center;color:#fff;padding:0 20px}
+.warp .dove{width:170px;margin:0 auto;display:block}
+.warp-t{font-size:34px;font-weight:900;text-shadow:0 3px 0 rgba(43,35,80,.45);margin-top:6px}
+.warp-s{font-weight:800;opacity:.9;margin-top:4px;text-shadow:0 2px 0 rgba(43,35,80,.4)}
+.fact{display:flex;gap:12px;align-items:center;text-align:left;background:#eef6ff;border:2px solid #b9d8f5;border-radius:18px;padding:12px 14px;margin:0 0 18px;font-weight:800}
+.fact b{display:block;color:#1d6aa8;font-size:13px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.fact .iconbtn{flex:none}
 .dove .wing{transform-box:fill-box;transform-origin:15% 70%}
 @media (prefers-reduced-motion:reduce){.fx,.glint{display:none}}
 .scene .day{z-index:2;position:absolute;top:12px;left:12px;font-size:14px;font-weight:900;background:#fff;border-radius:999px;padding:4px 12px;letter-spacing:0}
@@ -219,7 +268,7 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 
 /* ---------- UI strings ---------- */
 const UI = {
-  de: { tagline: 'Eine Reise durch die Bibel – vom Alten zum Neuen Testament', start: 'Los geht’s!', hello: 'Hallo! Ich bin Lumi, die Taube. Ich begleite dich durch die schönsten Geschichten der Bibel. Komm mit!',
+  de: { tagline: 'Eine Reise durch die Bibel – vom Alten zum Neuen Testament', dyk: 'Wusstest du schon?', helpBtn: 'Lumi, hilf mir!', helpSay: 'Ich helfe dir! Keine Sorge, wenn du es nicht weißt – wir finden es zusammen.', helpCut: 'Diese Antwort ist es nicht – die nehme ich weg.', helpNext: 'Schau mal: Dieses Bild kommt als Nächstes.', helpThanks: 'Danke, Lumi!', start: 'Los geht’s!', hello: 'Hallo! Ich bin Lumi, die Taube. Ich begleite dich durch die schönsten Geschichten der Bibel. Komm mit!',
     ot: 'Altes Testament', nt: 'Neues Testament', bridge: 'Gott verspricht einen Retter …', final: 'Abschlusstest', cert: 'Urkunde',
     back: 'Zurück', next: 'Weiter', toQuiz: 'Zum Quiz', listen: 'Vorlesen', remember: 'Merke dir', question: 'Frage', of: 'von',
     correct: ['Super!', 'Richtig!', 'Toll gemacht!', 'Genau so!'], wrong: 'Fast! Schau noch einmal hin.', hint: 'Tipp', orderHint: 'Tippe die Bilder in der richtigen Reihenfolge an.',
@@ -229,7 +278,7 @@ const UI = {
     startTest: 'Test starten', passed: 'Bestanden! Du bist ein echter Bibel-Entdecker!', failed: 'Noch nicht ganz – du schaffst das!', getCert: 'Urkunde holen', tryAgain: 'Nochmal versuchen',
     yourName: 'Wie heißt du? Dein Name kommt auf die Urkunde', namePh: 'Dein Name', certLine1: 'Diese Urkunde erhält', certLine2: 'für die erfolgreiche Reise durch die Bibel – vom Alten zum Neuen Testament.',
     print: 'Drucken / als PDF speichern', date: 'Datum', stars: 'Sterne', right: 'richtig', mapHello: 'Wähle die nächste Station auf deinem Weg!', station: 'Station', certReady: 'Glückwunsch! Hier ist deine Urkunde.' },
-  en: { tagline: 'A journey through the Bible – from the Old to the New Testament', start: 'Let’s go!', hello: 'Hi! I’m Lumi the dove. I’ll guide you through the most wonderful stories of the Bible. Come along!',
+  en: { tagline: 'A journey through the Bible – from the Old to the New Testament', dyk: 'Did you know?', helpBtn: 'Lumi, help me!', helpSay: 'I’ll help you! Don’t worry if you don’t know – we’ll find it together.', helpCut: 'It’s not this answer – I’ll take it away.', helpNext: 'Look: this picture comes next.', helpThanks: 'Thank you, Lumi!', start: 'Let’s go!', hello: 'Hi! I’m Lumi the dove. I’ll guide you through the most wonderful stories of the Bible. Come along!',
     ot: 'Old Testament', nt: 'New Testament', bridge: 'God promises a Saviour …', final: 'Final test', cert: 'Certificate',
     back: 'Back', next: 'Next', toQuiz: 'To the quiz', listen: 'Read aloud', remember: 'Remember', question: 'Question', of: 'of',
     correct: ['Great!', 'Correct!', 'Well done!', 'Exactly!'], wrong: 'Almost! Take another look.', hint: 'Hint', orderHint: 'Tap the pictures in the right order.',
@@ -239,7 +288,7 @@ const UI = {
     startTest: 'Start test', passed: 'Passed! You are a true Bible explorer!', failed: 'Not quite yet – you can do it!', getCert: 'Get certificate', tryAgain: 'Try again',
     yourName: 'What’s your name? It will go on your certificate', namePh: 'Your name', certLine1: 'This certificate is awarded to', certLine2: 'for successfully completing the journey through the Bible – from the Old to the New Testament.',
     print: 'Print / save as PDF', date: 'Date', stars: 'Stars', right: 'correct', mapHello: 'Pick the next station on your path!', station: 'Station', certReady: 'Congratulations! Here is your certificate.' },
-  uk: { tagline: 'Подорож Біблією — від Старого до Нового Завіту', start: 'Вперед!', hello: 'Привіт! Я Люмі, голубка. Я проведу тебе найкращими історіями Біблії. Ходімо!',
+  uk: { tagline: 'Подорож Біблією — від Старого до Нового Завіту', dyk: 'А чи знаєш ти?', helpBtn: 'Люмі, допоможи!', helpSay: 'Я тобі підкажу! Не хвилюйся, якщо не знаєш, — разом знайдемо відповідь.', helpCut: 'Це не ця відповідь — я її приберу.', helpNext: 'Подивись: ця картинка йде наступною.', helpThanks: 'Дякую, Люмі!', start: 'Вперед!', hello: 'Привіт! Я Люмі, голубка. Я проведу тебе найкращими історіями Біблії. Ходімо!',
     ot: 'Старий Завіт', nt: 'Новий Завіт', bridge: 'Бог обіцяє Спасителя …', final: 'Підсумковий тест', cert: 'Сертифікат',
     back: 'Назад', next: 'Далі', toQuiz: 'До вікторини', listen: 'Прочитати вголос', remember: 'Запам’ятай', question: 'Питання', of: 'з',
     correct: ['Супер!', 'Правильно!', 'Молодець!', 'Саме так!'], wrong: 'Майже! Подивись ще раз.', hint: 'Підказка', orderHint: 'Натискай на картинки в правильному порядку.',
@@ -254,6 +303,7 @@ const UI = {
 /* ---------- Content ---------- */
 const LESSONS = [
   { id: 'l1', icon: '🌍', title: L('Die Schöpfung', 'Creation', 'Створення світу'), ref: L('1. Mose 1–2', 'Genesis 1–2', 'Буття 1–2'), full: true,
+    fact: L('Das allererste Wort der Bibel heißt auf Hebräisch „Bereschit“. Das bedeutet: „Am Anfang“.', 'The very first word of the Bible in Hebrew is “Bereshit”. It means “In the beginning”.', 'Найперше слово Біблії єврейською — «Берешіт». Воно означає «На початку».'),
     intro: L('Weißt du, woher die Welt kommt? Die Bibel beginnt mit dieser Geschichte!', 'Do you know where the world comes from? The Bible starts with this story!', 'Знаєш, звідки взявся світ? Біблія починається саме з цієї історії!'),
     slides: [
       { s: '🌑', bg: 'dark', t: L('Am Anfang war alles dunkel und leer. Aber Gott war schon da.', 'In the beginning everything was dark and empty. But God was already there.', 'На початку все було темне й порожнє. Але Бог уже був.') },
@@ -279,6 +329,7 @@ const LESSONS = [
         h: L('Nach so viel Arbeit …', 'After so much work …', 'Після такої великої праці …') },
     ] },
   { id: 'l2', icon: '🌈', title: L('Noah und die Arche', 'Noah and the Ark', 'Ной і ковчег'), ref: L('1. Mose 6–9', 'Genesis 6–9', 'Буття 6–9'), full: true,
+    fact: L('Die Arche war etwa 135 Meter lang – länger als ein Fußballfeld!', 'The ark was about 135 metres long – longer than a football pitch!', 'Ковчег був завдовжки близько 135 метрів — довший за футбольне поле!'),
     intro: L('Jetzt wird es nass! Hier kommt eine Geschichte über Vertrauen – und über eine Taube wie mich.', 'Now it gets wet! Here is a story about trust – and about a dove like me.', 'Зараз буде мокро! Ось історія про довіру — і про голубку, таку як я.'),
     slides: [
       { s: '😔', bg: 'dark', t: L('Viele Jahre später taten die Menschen viel Böses. Nur Noah hörte auf Gott und lebte gerecht.', 'Many years later people did many bad things. Only Noah listened to God and lived rightly.', 'Через багато років люди чинили багато зла. Лише Ной слухався Бога і жив праведно.') },
@@ -304,6 +355,7 @@ const LESSONS = [
         h: L('Er hat viele Farben.', 'It has many colours.', 'У неї багато кольорів.') },
     ] },
   { id: 'l3', icon: '⭐', title: L('Abraham zählt die Sterne', 'Abraham and the Stars', 'Авраам і зорі'), ref: L('1. Mose 12–21', 'Genesis 12–21', 'Буття 12–21'), full: true,
+    fact: L('Abraham war 100 Jahre alt, als sein Sohn Isaak geboren wurde!', 'Abraham was 100 years old when his son Isaac was born!', 'Авраамові було сто років, коли народився його син Ісаак!'),
     teaser: L('Gott verspricht Abraham so viele Nachkommen wie Sterne am Himmel.', 'God promises Abraham as many descendants as stars in the sky.', 'Бог обіцяє Авраамові стільки нащадків, скільки зірок на небі.'),
     intro: L('Kannst du die Sterne zählen? Abraham sollte es versuchen!', 'Can you count the stars? Abraham was asked to try!', 'Чи можеш ти полічити зорі? Авраамові Бог запропонував спробувати!'),
     slides: [
@@ -328,6 +380,7 @@ const LESSONS = [
         h: L('Der Name bedeutet „er lacht“.', 'The name means “he laughs”.', 'Це ім’я означає «він сміється».') },
     ] },
   { id: 'l4', icon: '🧥', title: L('Josef und seine Brüder', 'Joseph and His Brothers', 'Йосип і його брати'), ref: L('1. Mose 37–50', 'Genesis 37–50', 'Буття 37–50'), full: true,
+    fact: L('Josef war 17 Jahre alt, als seine Brüder ihn verkauften – und 30, als er vor dem Pharao stand.', 'Joseph was 17 when his brothers sold him – and 30 when he stood before Pharaoh.', 'Йосипові було сімнадцять років, коли брати продали його, — і тридцять, коли він став перед фараоном.'),
     teaser: L('Der bunte Mantel, der Verrat – und am Ende Vergebung.', 'The colourful coat, the betrayal – and in the end forgiveness.', 'Барвистий одяг, зрада — і зрештою прощення.'),
     intro: L('Hast du Geschwister? Josef hatte elf Brüder – und das war nicht immer leicht!', 'Do you have brothers or sisters? Joseph had eleven brothers – and that wasn’t always easy!', 'У тебе є брати чи сестри? У Йосипа було одинадцять братів — і це було не завжди легко!'),
     slides: [
@@ -352,6 +405,7 @@ const LESSONS = [
         h: L('Erinnere dich: „Gott hat es zum Guten gewendet.“', 'Remember: “God turned it into good.”', 'Пригадай: «Бог обернув це на добро».') },
     ] },
   { id: 'l5', icon: '🌊', title: L('Mose und der Auszug', 'Moses and the Exodus', 'Мойсей і вихід з Єгипту'), ref: L('2. Mose 1–20', 'Exodus 1–20', 'Вихід 1–20'), full: true,
+    fact: L('Der Name Mose bedeutet: „aus dem Wasser gezogen“.', 'The name Moses means “drawn out of the water”.', 'Ім’я Мойсей означає «витягнутий із води».'),
     teaser: L('Gott führt sein Volk aus Ägypten und durch das Meer.', 'God leads His people out of Egypt and through the sea.', 'Бог виводить Свій народ з Єгипту й веде крізь море.'),
     intro: L('Jetzt geht es nach Ägypten – zu Pyramiden, einem mächtigen König und einem Weg mitten durchs Meer!', 'Now we go to Egypt – to pyramids, a mighty king and a path right through the sea!', 'Тепер вирушаємо до Єгипту — до пірамід, могутнього царя і стежки просто крізь море!'),
     slides: [
@@ -377,6 +431,7 @@ const LESSONS = [
         h: L('Gute Regeln für das Leben …', 'Good rules for life …', 'Добрі правила для життя …') },
     ] },
   { id: 'l6', icon: '🪨', title: L('David und Goliat', 'David and Goliath', 'Давид і Голіят'), ref: L('1. Samuel 16–17', '1 Samuel 16–17', '1 Самуїла 16–17'), full: true,
+    fact: L('Nach der Bibel war Goliat fast drei Meter groß!', 'According to the Bible, Goliath was almost three metres tall!', 'За Біблією, Голіят був майже три метри на зріст!'),
     teaser: L('Ein kleiner Hirte, ein großer Riese – und großer Mut.', 'A small shepherd, a huge giant – and great courage.', 'Малий пастух, величезний велетень — і велика відвага.'),
     intro: L('Hattest du schon mal Angst vor etwas ganz Großem? Dann hör gut zu!', 'Have you ever been afraid of something really big? Then listen closely!', 'Ти колись боявся чогось дуже великого? Тоді слухай уважно!'),
     slides: [
@@ -402,6 +457,7 @@ const LESSONS = [
         h: L('Er trug eine Krone und schrieb Psalmen.', 'He wore a crown and wrote psalms.', 'Він носив корону й складав псалми.') },
     ] },
   { id: 'l7', icon: '🐋', title: L('Jona und der große Fisch', 'Jonah and the Big Fish', 'Йона і велика риба'), ref: L('Jona 1–4', 'Jonah 1–4', 'Йона 1–4'), full: true,
+    fact: L('Ninive war so groß, dass man drei Tage brauchte, um die Stadt zu durchwandern.', 'Nineveh was so big that it took three days to walk through the city.', 'Ніневія була така велика, що місто треба було обходити три дні.'),
     teaser: L('Jona läuft vor Gott weg – und lernt etwas über Gnade.', 'Jonah runs away from God – and learns about mercy.', 'Йона тікає від Бога — і дізнається про милосердя.'),
     intro: L('Kann man vor Gott weglaufen? Jona hat es versucht …', 'Can you run away from God? Jonah tried …', 'Чи можна втекти від Бога? Йона спробував …'),
     slides: [
@@ -426,6 +482,7 @@ const LESSONS = [
         h: L('Sie hörten mit dem Bösen auf …', 'They stopped doing evil …', 'Вони покинули зло …') },
     ] },
   { id: 'l8', icon: '✨', nt: true, title: L('Jesus wird geboren', 'The Birth of Jesus', 'Народження Ісуса'), ref: L('Lukas 1–2; Matthäus 2', 'Luke 1–2; Matthew 2', 'Лука 1–2; Матвій 2'), full: true,
+    fact: L('Der Name Betlehem bedeutet „Haus des Brotes“.', 'The name Bethlehem means “House of Bread”.', 'Назва Вифлеєм означає «Дім хліба».'),
     teaser: L('Ein Stall in Betlehem, Hirten, Engel und ein Stern.', 'A stable in Bethlehem, shepherds, angels and a star.', 'Ясла у Вифлеємі, пастухи, ангели й зоря.'),
     intro: L('Jetzt beginnt das Neue Testament – mit dem größten Geschenk, das Gott versprochen hat!', 'Now the New Testament begins – with the greatest gift God had promised!', 'Тепер починається Новий Завіт — з найбільшого подарунка, який обіцяв Бог!'),
     slides: [
@@ -450,6 +507,7 @@ const LESSONS = [
         h: L('Der Engel sagte: „Fürchtet euch nicht!“ – und sie liefen los.', 'The angel said, “Do not be afraid!” – and they hurried off.', 'Ангел сказав: «Не бійтеся!» — і вони поспішили.') },
     ] },
   { id: 'l9', icon: '🐑', nt: true, title: L('Jesus erzählt Gleichnisse', 'Jesus Tells Parables', 'Ісус розповідає притчі'), ref: L('Lukas 10; 15', 'Luke 10; 15', 'Лука 10; 15'), full: true,
+    fact: L('In der Bibel stehen über 30 Gleichnisse, die Jesus erzählt hat.', 'The Bible contains more than 30 parables told by Jesus.', 'У Біблії записано понад тридцять притч, які розповів Ісус.'),
     teaser: L('Das verlorene Schaf und der barmherzige Samariter.', 'The lost sheep and the good Samaritan.', 'Загублена вівця і милосердний самарянин.'),
     intro: L('Jesus erzählte gern Geschichten mit einer versteckten Botschaft. Man nennt sie Gleichnisse.', 'Jesus loved telling stories with a hidden message. They are called parables.', 'Ісус любив розповідати історії з прихованим змістом. Їх називають притчами.'),
     slides: [
@@ -475,6 +533,7 @@ const LESSONS = [
         h: L('Einer, den viele nicht mochten.', 'Someone many people didn’t like.', 'Той, кого багато хто не любив.') },
     ] },
   { id: 'l10', icon: '🍞', nt: true, title: L('Die Wunder Jesu', 'The Miracles of Jesus', 'Чудеса Ісуса'), ref: L('Johannes 6; Markus 4', 'John 6; Mark 4', 'Іван 6; Марко 4'), full: true,
+    fact: L('Die Geschichte von den fünf Broten und zwei Fischen steht in allen vier Evangelien.', 'The story of the five loaves and two fish is told in all four Gospels.', 'Історія про п’ять хлібів і дві рибини є в усіх чотирьох Євангеліях.'),
     teaser: L('Fünf Brote und zwei Fische für 5000 Menschen.', 'Five loaves and two fish for 5,000 people.', 'П’ять хлібів і дві рибини для 5000 людей.'),
     intro: L('Jesus tat Dinge, die kein Mensch kann. Die Bibel nennt sie Wunder.', 'Jesus did things no human can do. The Bible calls them miracles.', 'Ісус робив те, чого не може зробити жодна людина. Біблія називає це чудесами.'),
     slides: [
@@ -499,6 +558,7 @@ const LESSONS = [
         items: [L('👥 Alle haben Hunger', '👥 Everyone is hungry', '👥 Усі голодні'), L('👦 Ein Junge gibt sein Essen', '👦 A boy gives his food', '👦 Хлопчик віддає їжу'), L('🙏 Jesus dankt Gott', '🙏 Jesus thanks God', '🙏 Ісус дякує Богові'), L('🧺 12 Körbe bleiben übrig', '🧺 12 baskets are left', '🧺 Залишилось 12 кошиків')] },
     ] },
   { id: 'l11', icon: '🌅', nt: true, title: L('Ostern', 'Easter', 'Великдень'), ref: L('Lukas 19–24', 'Luke 19–24', 'Лука 19–24'), full: true,
+    fact: L('Das Wort „Hosianna“ bedeutet: „Hilf doch!“', 'The word “Hosanna” means “Please save us!”', 'Слово «Осанна» означає «Спаси ж!»'),
     teaser: L('Jesus stirbt am Kreuz – und steht am dritten Tag wieder auf.', 'Jesus dies on the cross – and rises again on the third day.', 'Ісус помирає на хресті — і воскресає третього дня.'),
     intro: L('Das ist die wichtigste Geschichte der ganzen Bibel. Sie beginnt traurig – aber sie endet mit der größten Freude!', 'This is the most important story in the whole Bible. It starts sad – but it ends with the greatest joy!', 'Ця історія — найважливіша в усій Біблії. Вона починається сумно, але закінчується найбільшою радістю!'),
     slides: [
@@ -524,6 +584,7 @@ const LESSONS = [
         h: L('Darum feiern wir Ostern!', 'That’s why we celebrate Easter!', 'Тому ми святкуємо Великдень!') },
     ] },
   { id: 'l12', icon: '🔥', nt: true, title: L('Pfingsten', 'Pentecost', 'П’ятидесятниця'), ref: L('Apostelgeschichte 1–2', 'Acts 1–2', 'Дії 1–2'), full: true,
+    fact: L('Das Wort Pfingsten kommt vom griechischen Wort für „fünfzig“: Es wird 50 Tage nach Ostern gefeiert.', 'The word Pentecost comes from the Greek word for “fiftieth”: it is celebrated 50 days after Easter.', 'Слово «П’ятидесятниця» означає «п’ятдесятий день»: її святкують через п’ятдесят днів після Великодня.'),
     teaser: L('Der Heilige Geist kommt, und die Jünger erzählen allen von Jesus.', 'The Holy Spirit comes, and the disciples tell everyone about Jesus.', 'Сходить Святий Дух, і учні розповідають усім про Ісуса.'),
     intro: L('Jesus lebt! Aber wie geht es weiter? Jetzt beginnt ein neues Kapitel …', 'Jesus is alive! But what happens next? A new chapter begins …', 'Ісус живий! Але що далі? Починається новий розділ …'),
     slides: [
@@ -573,7 +634,7 @@ const FINAL = [
 
 /* ---------- state ---------- */
 const KEY = 'bibelquest.v1';
-const fresh = () => ({ lang: null, done: {}, points: 0, finalScore: null, name: '', unlockAll: false });
+const fresh = () => ({ lang: null, done: {}, points: 0, finalScore: null, name: '', unlockAll: false, autoVoice: true });
 let S = fresh();
 try { S = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -583,19 +644,43 @@ const tx = (o) => o[S.lang];
 let view = { name: 'start' };
 
 /* ---------- narrator (Lumi the dove) ---------- */
-const DOVE = `<svg class="dove" viewBox="0 0 130 110" aria-hidden="true">
- <ellipse cx="65" cy="104" rx="34" ry="5" fill="rgba(43,35,80,.12)"/>
- <path d="M18 62 L2 50 L6 72 Z" fill="#fff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>
- <ellipse cx="58" cy="68" rx="40" ry="28" fill="#fff" stroke="#2b2350" stroke-width="3"/>
- <circle cx="94" cy="42" r="19" fill="#fff" stroke="#2b2350" stroke-width="3"/>
- <path d="M111 40 L125 45 L111 50 Z" fill="#f3a531" stroke="#2b2350" stroke-width="2.5" stroke-linejoin="round"/>
- <path d="M120 46 q6 10 -2 18" fill="none" stroke="#3f8f4f" stroke-width="3" stroke-linecap="round"/>
- <ellipse cx="121" cy="58" rx="6" ry="3.5" fill="#6cbf6a" transform="rotate(-40 121 58)"/>
- <circle cx="99" cy="38" r="3.6" fill="#2b2350"/><circle cx="100.3" cy="36.8" r="1.2" fill="#fff"/>
- <circle cx="91" cy="49" r="4" fill="#ffc6c6" opacity=".8"/>
- <path class="wing" d="M38 60 q22 -26 46 -4 q-14 22 -46 4 Z" fill="#eef1ff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>
+const DOVE = `<svg class="dove" viewBox="0 0 200 172" aria-hidden="true">
+ <defs>
+  <linearGradient id="dvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9f6"/></linearGradient>
+  <linearGradient id="dvW" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4f1ff"/><stop offset="1" stop-color="#d9def5"/></linearGradient>
+  <linearGradient id="dvW2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#eef0fb"/><stop offset="1" stop-color="#c9d0ee"/></linearGradient>
+  <radialGradient id="dvG"><stop offset="0" stop-color="#fff2bf" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe7a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle class="glow" cx="104" cy="82" r="84" fill="url(#dvG)"/>
+ <g class="wing-b" stroke="#3a3366" stroke-width="2.6" stroke-linejoin="round"><path d="M114 76 C108 50 94 26 70 6 C72 16 72 22 68 27 C76 29 80 34 79 40 C86 42 90 47 90 53 C97 56 102 62 102 68 Z" fill="url(#dvW2)"/>
+  <path d="M74 14 q10 18 22 40 M84 22 q8 16 16 34" fill="none" stroke="#aab4dc" stroke-width="2" stroke-linecap="round"/></g>
+ <g class="tail" stroke="#3a3366" stroke-width="2.8" stroke-linejoin="round"><path d="M80 108 L28 136 Q34 146 44 144 Q46 156 58 154 Q62 165 74 160 Q84 166 90 152 L94 120 Z" fill="url(#dvW)"/>
+  <path d="M86 122 L44 144 M88 126 L58 154 M90 130 L74 160" fill="none" stroke="#b8c1e4" stroke-width="2" stroke-linecap="round"/></g>
+ <g stroke="#3a3366" stroke-width="3" stroke-linejoin="round" fill="#fff"><path d="M68 110 C64 92 84 78 110 76 C126 75 138 84 139 96 C140 112 120 127 96 127 C82 127 71 121 68 110 Z"/><path d="M122 82 C128 70 138 60 151 58 L158 80 C150 93 137 97 124 93 Z"/><circle cx="148" cy="68" r="17"/></g>
+ <g stroke="none"><path d="M68 110 C64 92 84 78 110 76 C126 75 138 84 139 96 C140 112 120 127 96 127 C82 127 71 121 68 110 Z" fill="url(#dvB)"/><path d="M122 82 C128 70 138 60 151 58 L158 80 C150 93 137 97 124 93 Z" fill="#fff"/><circle cx="148" cy="68" r="15.5" fill="#fff"/></g>
+ <path d="M84 116 q16 9 38 0" fill="none" stroke="#d3d8ef" stroke-width="2.5" stroke-linecap="round"/>
+ <g fill="#e9928f" stroke="#a95a59" stroke-width="1.6" stroke-linecap="round"><path d="M106 124 q2 8 -4 12 M112 124 q3 8 -2 13"/></g>
+ <circle cx="142" cy="78" r="5" fill="#ffc4c4" opacity=".7"/>
+ <g class="eye"><ellipse cx="152" cy="65" rx="4.2" ry="5.2" fill="#3a2a1f"/><circle cx="153.6" cy="63" r="1.6" fill="#fff"/></g>
+ <path class="eye-happy" d="M146.5 67 q5.5 -8.5 11 0" fill="none" stroke="#3a2a1f" stroke-width="3" stroke-linecap="round"/>
+ <path class="brow" d="M145 56 q7 -5 14 0" fill="none" stroke="#3a3366" stroke-width="2.6" stroke-linecap="round"/>
+ <path class="beak-low" d="M162 72 L172 73.5 L163 77.5 Z" fill="#d98a7f" stroke="#7a4a44" stroke-width="1.8" stroke-linejoin="round"/>
+ <path d="M162 65 L178 71.5 L162 74 Z" fill="#f0a993" stroke="#7a4a44" stroke-width="1.8" stroke-linejoin="round"/>
+ <path d="M170 72 q14 -1 27 -11" fill="none" stroke="#5c7f3a" stroke-width="2.4" stroke-linecap="round"/>
+ <g fill="#7aa356" stroke="#4e6e30" stroke-width="1">
+  <ellipse cx="184" cy="62" rx="7" ry="2.8" transform="rotate(-48 184 62)"/><ellipse cx="190" cy="70" rx="7" ry="2.8" transform="rotate(18 190 70)"/>
+  <ellipse cx="195" cy="58" rx="6" ry="2.5" transform="rotate(-70 195 58)"/><ellipse cx="178" cy="73" rx="6" ry="2.5" transform="rotate(30 178 73)"/></g>
+ <g class="wing wing-f" stroke="#3a3366" stroke-width="3" stroke-linejoin="round"><path d="M104 86 C88 56 58 30 18 12 C24 20 26 26 22 32 C32 32 38 36 38 42 C46 42 52 46 52 52 C60 53 66 58 66 63 C74 65 79 70 80 76 C88 77 95 81 104 86 Z" fill="url(#dvW)"/>
+  <path d="M30 24 q30 20 64 54 M40 38 q24 16 52 40 M54 50 q18 12 38 30 M66 61 q12 8 26 20" fill="none" stroke="#c3cbea" stroke-width="2" stroke-linecap="round"/></g>
 </svg>`;
 const narr = (text, id = 'say') => `<div class="narr">${DOVE}<div class="bubble" id="${id}">${text}</div></div>`;
+// Lumi's moods: 'happy' (eyes ^ ^ + glow), 'think' (raised brow); talking moves the beak while a voice plays
+function lumi(mood, ms = 1700) {
+  $$('.narr .dove').forEach(d => { d.classList.remove('happy', 'think'); if (mood) d.classList.add(mood); });
+  clearTimeout(lumi.t); if (mood && ms) lumi.t = setTimeout(() => lumi(null), ms);
+  if (mood === 'happy') anim($('.narr .dove'), { y: [0, -22, 0, -10, 0], rotate: [0, -8, 0, 5, 0] }, { duration: .8 });
+}
+const talk = (on) => $$('.narr .dove').forEach(d => d.classList.toggle('talk', on));
 function hop() { const d = $('.dove'); anim(d, { y: [0, -14, 0], rotate: [0, -6, 0] }, { duration: .5 }); }
 /* ---------- living scenes: particles / weather / light over the illustration ---------- */
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -625,6 +710,7 @@ function sceneFx(scene, sl) {
     else if (kind === 'sparkle') anim(p, { opacity: [0, 1, 0], scale: [.2, 1.4, .2], rotate: [0, 90] }, { ...d, duration: rnd(1.8, 3.2), ease: 'easeInOut' });
     else anim(p, { y: [0, -rnd(30, 70)], x: [0, rnd(-25, 25)], opacity: [0, .75, 0] }, { ...d, duration: rnd(5, 9), ease: 'easeInOut' });
   }
+  sceneExtras(scene, kind, sl);
   const glint = document.createElement('div'); glint.className = 'glint';
   scene.append(fx, glint);
   anim(glint, { x: ['-120%', '220%'] }, { duration: 2.8, delay: 1.2, repeat: Infinity, repeatDelay: 6, ease: 'easeInOut' });
@@ -640,6 +726,75 @@ function sceneFx(scene, sl) {
       setTimeout(() => b.remove(), 750);
     }
   });
+}
+// Lumi the helper: flies in over the quiz, calms the child, gives the hint and points at the help on screen
+function lumiHelp(hint, extra, target, onArrive) {
+  $$('.helper').forEach(h => h.remove());
+  const h = document.createElement('div'); h.className = 'helper';
+  h.innerHTML = `<div class="helper-dove">${DOVE}</div><div class="helper-bubble"><b>${t('helpSay')}</b>${hint ? `<div>💡 ${hint}</div>` : ''}${extra ? `<div class="muted">${extra}</div>` : ''}<button class="btn sec helper-ok">${t('helpThanks')} 💛</button></div>`;
+  document.body.appendChild(h);
+  const dove = h.querySelector('.dove'); dove.classList.add('fly', 'talk');
+  const bub = h.querySelector('.helper-bubble');
+  if (!M) { onArrive && onArrive(); }
+  else {
+    anim(h.querySelector('.helper-dove'), { x: ['70vw', '0vw'], y: [-160, 0], rotate: [-12, 0], scale: [.6, 1] }, { duration: 1.1, ease: [.2, .8, .3, 1] });
+    anim(bub, { scale: [.4, 1], opacity: [0, 1] }, { delay: .9, type: 'spring', bounce: .45 });
+    setTimeout(() => { dove.classList.remove('fly'); anim(h.querySelector('.helper-dove'), { y: [0, -10] }, { duration: 1.3, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }); onArrive && onArrive(); }, 1100);
+  }
+  if (target) setTimeout(() => { target.classList.add('hinted'); anim(target, { scale: [1, 1.08, 1] }, { duration: .7, repeat: 2 }); }, 1200);
+  speak(t('helpSay') + (hint ? ' ' + hint : ''), hint ? null : 'ui_helpSay', () => dove.classList.remove('talk'));
+  const ttl = setTimeout(close, 14000);
+  function close() {
+    clearTimeout(ttl); if (!h.isConnected) return; hush(); dove.classList.add('fly');
+    if (!M) return h.remove();
+    anim(bub, { opacity: [1, 0], scale: [1, .6] }, { duration: .25 });
+    anim(h.querySelector('.helper-dove'), { x: ['0vw', '-80vw'], y: [0, -200], rotate: [0, -14] }, { duration: .9, ease: 'easeIn' });
+    setTimeout(() => h.remove(), 950);
+  }
+  h.querySelector('.helper-ok').onclick = close;
+  return close;
+}
+// moving foreground per scene: waves, shooting stars, fire glow, drifting clouds and birds
+function sceneExtras(scene, kind, sl) {
+  if (!M) return;
+  const add = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; scene.appendChild(e); return e; };
+  if (kind === 'water' || kind === 'rain') {
+    [[.38, -6, 5], [.24, 4, 8]].forEach(([o, bottom, dur]) => {
+      const w = add('wave'); w.style.opacity = o; w.style.bottom = bottom + 'px';
+      anim(w, { x: [0, -160] }, { duration: dur, repeat: Infinity, ease: 'linear' });
+      anim(w, { y: [0, 6] }, { duration: 2.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
+    });
+  } else if (kind === 'stars') {
+    const st = add('shoot');
+    anim(st, { x: [0, 320], y: [0, 130], opacity: [0, 1, 0] }, { duration: 1.1, delay: 2, repeat: Infinity, repeatDelay: 6, ease: 'easeIn' });
+  } else if (kind === 'embers') {
+    anim(add('fireglow'), { opacity: [.2, .55, .3, .6, .2] }, { duration: 1.8, repeat: Infinity });
+  } else if (sl.bg === 'sky') {
+    [0, 1].forEach(i => {
+      const c = add('cloud'); c.style.top = (6 + i * 16) + '%'; c.style.scale = String(.8 + i * .5);
+      const a = anim(c, { left: ['-30%', '110%'] }, { duration: 40 + i * 16, repeat: Infinity, ease: 'linear' });
+      if (a) try { a.time = 10 + i * 14; } catch (e) {}
+    });
+    const b = add('bird', '<svg viewBox="0 0 40 20"><path d="M2 12 q9 -12 18 0 q9 -12 18 0" fill="none" stroke="rgba(43,35,80,.5)" stroke-width="2.5" stroke-linecap="round"/></svg>');
+    anim(b, { left: ['-10%', '110%'], top: ['32%', '14%', '24%'] }, { duration: 13, delay: 2.5, repeat: Infinity, repeatDelay: 7, ease: 'linear' });
+    anim(b.firstChild, { scaleY: [1, .45, 1] }, { duration: .5, repeat: Infinity });
+  }
+}
+// Lumi flies through time into the story (shown when a station is opened from the map)
+function flyInto(i) {
+  const l = LESSONS[i];
+  if (!M) return go('lesson', { i, slide: 0 });
+  hush();
+  const o = document.createElement('div'); o.className = 'warp';
+  o.innerHTML = `<div class="warp-rays"></div><div class="warp-in">${DOVE}<div class="warp-t">${l.icon} ${tx(l.title)}</div><div class="warp-s">📖 ${tx(l.ref)}</div></div>`;
+  document.body.appendChild(o);
+  anim(o, { opacity: [0, 1] }, { duration: .25 });
+  anim(o.querySelector('.warp-rays'), { rotate: [0, 200], scale: [.6, 1.7] }, { duration: 1.8, ease: 'easeIn' });
+  anim(o.querySelector('.dove'), { x: ['-60vw', '0vw', '60vw'], y: [50, -10, -70], rotate: [-16, 0, 14], scale: [.6, 1.35, .7] }, { duration: 1.75, times: [0, .5, 1], ease: 'easeInOut' });
+  anim(o.querySelector('.dove .wing'), { rotate: [0, -28, 0] }, { duration: .28, repeat: 6 });
+  anim(o.querySelector('.warp-t'), { opacity: [0, 1], y: [24, 0], scale: [.8, 1] }, { delay: .3, duration: .5 });
+  anim(o.querySelector('.warp-s'), { opacity: [0, 1] }, { delay: .6, duration: .4 });
+  setTimeout(() => { go('lesson', { i, slide: 0 }); anim(o, { opacity: [1, 0] }, { duration: .35 }); setTimeout(() => o.remove(), 400); }, 1700);
 }
 // twinkling golden sparkles over any element (start screen, certificate)
 function sparkles(host, n) {
@@ -709,15 +864,17 @@ function revealWords(el) {
 }
 function say(html) { const b = $('#say'); if (!b) return; b.innerHTML = html; anim(b, { scale: [.85, 1], opacity: [0, 1] }, { type: 'spring', bounce: .45, duration: .5 }); hop(); }
 
-let player = null;
-function hush() { if (player) { player.pause(); player = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-function speak(text, key) {
+let player = null, speakTok = 0;
+function hush() { speakTok++; if (player) { player.pause(); player = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); talk(false); }
+function speak(text, key, onDone) {
   hush();
+  const tok = speakTok, done = () => { talk(false); if (tok === speakTok && onDone) onDone(); };
   const file = key && ASSETS.audio?.[S.lang]?.[key];
-  if (file) { player = new Audio(file); player.play().catch(() => {}); return; }
+  if (file) { const a = new Audio(file); player = a; a.onplay = () => talk(true); a.onpause = () => talk(false); a.onended = done; a.play().catch(() => {}); return; }
   if (!('speechSynthesis' in window)) return toast('🔇');
   const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, ''));
   u.lang = { de: 'de-DE', en: 'en-GB', uk: 'uk-UA' }[S.lang]; u.rate = .92;
+  u.onstart = () => talk(true); u.onend = done;
   speechSynthesis.speak(u);
 }
 
@@ -732,7 +889,7 @@ function chrome() {
 $('#langbar').addEventListener('click', e => { const l = e.target.dataset.l; if (!l) return; S.lang = l; save(); hush(); render(); });
 
 $('#voice').addEventListener('click', () => { S.autoVoice = !S.autoVoice; save(); chrome(); if (!S.autoVoice) hush(); toast(S.autoVoice ? '🔊 Lumi liest vor' : '🔇'); });
-const autoSay = (text, key) => { if (S.autoVoice) setTimeout(() => speak(text, key), 350); };
+const autoSay = (text, key, onDone) => { if (S.autoVoice) { const tok = speakTok; setTimeout(() => { if (tok === speakTok) speak(text, key, onDone); }, 450); } };
 
 function toast(msg) {
   const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el);
@@ -754,19 +911,17 @@ function render() {
   // Lumi is alive: gentle floating + wing flaps
   $$('.dove').forEach((d, i) => {
     anim(d, { y: [0, -5] }, { duration: 1.8, delay: i * .3, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
-    anim(d.querySelector('.wing'), { rotate: [0, -14, 0, -8, 0] }, { duration: 1.4, delay: .4 + i * .3, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' });
   });
 }
 
 /* ---------- START ---------- */
 function rStart() {
-  const bg = ASSETS.img?.l2_5 || ASSETS.img?.l1_2;
+  const bg = 'assets/img/lumi.jpg';
   app.innerHTML = `<section class="hero">
     <div class="hero-stage">
       ${bg ? `<img class="hero-bg" src="${bg}" alt="">` : ''}
       <div class="hero-rays"></div><div class="hero-shade"></div>
       <div class="hero-in">
-        ${DOVE}
         <h1 class="hero-title">${[...'Bibel-Quest'].map(c => `<span>${c}</span>`).join('')}</h1>
         <p class="sub">${t('tagline')}</p>
       </div>
@@ -779,9 +934,10 @@ function rStart() {
   </section>`;
   $('.langpick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.l; save(); render(); });
   $('#go').onclick = () => go('map');
-  anim($('.hero .dove'), { x: [-260, 0], y: [-80, 0], rotate: [-25, 0], scale: [.5, 1] }, { type: 'spring', bounce: .35, duration: 1.2 });
+  anim($('.hero-bg'), { y: ['0%', '-2.5%'], rotate: [0, -.6] }, { duration: 3.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut', delay: 1 });
+  anim($('.hero-stage'), { opacity: [0, 1], scale: [.96, 1] }, { duration: .8 });
   anim($$('.hero-title span'), { y: [40, 0], opacity: [0, 1], rotate: [-12, 0] }, { delay: stag(.05, { startDelay: .3 }), type: 'spring', bounce: .5 });
-  anim($('.hero-bg'), { scale: [1.18, 1.05] }, { duration: 12, ease: 'easeOut' });
+  anim($('.hero-bg'), { scale: [1.22, 1.06] }, { duration: 6, ease: 'easeOut' });
   anim($('.hero-rays'), { rotate: [0, 360] }, { duration: 60, repeat: Infinity, ease: 'linear' });
   sparkles($('.hero-stage'), 22);
   anim($$('.langpick button'), { y: [20, 0], opacity: [0, 1] }, { delay: stag(.08, { startDelay: .6 }) });
@@ -858,7 +1014,7 @@ function rMap() {
   anim($$('.node'), { scale: [.4, 1], opacity: [0, 1] }, { delay: stag(.04), type: 'spring', bounce: .5, duration: .5 });
   mapEl.addEventListener('click', e => {
     const b = e.target.closest('.node'); if (!b) return; const [a, i] = b.dataset.a.split(':');
-    if (a === 'lesson') go('lesson', { i: +i, slide: 0 });
+    if (a === 'lesson') flyInto(+i);
     else if (a === 'soon') { const l = LESSONS[+i]; modal(`<div class="center" style="font-size:64px">${l.icon}</div><h2 class="center">${tx(l.title)}</h2><p class="center muted" style="font-weight:800">${t('soonTitle')}</p>${narr(`${t('soonText')}<br><b>${tx(l.teaser)}</b>`, 'm')}`); }
     else if (a === 'final') go('final', { phase: 'intro' });
     else if (a === 'finallocked') { anim(b, { x: [0, -8, 8, -8, 0] }, { duration: .35 }); toast(t('finalLocked')); }
@@ -891,15 +1047,20 @@ function rLesson() {
   $('#next').onclick = () => last ? go('quiz', { i: view.i, qi: 0, mistakes: 0, pts: 0 }) : go('lesson', { i: view.i, slide: k + 1, dir: 1 });
   const spoken = tx(sl.t) + (last ? '. ' + tx(l.takeaway) : '');
   $('#spk').onclick = () => speak(spoken, akey);
-  autoSay(spoken, akey);
+  // movie mode: with the voice on, the story plays by itself card after card
+  autoSay(spoken, akey, () => {
+    if (view.name !== 'lesson' || view.slide !== k || !S.autoVoice) return;
+    if (last) { anim($('#next'), { scale: [1, 1.12, 1] }, { duration: .9, repeat: 3 }); lumi('happy'); return; }
+    setTimeout(() => { if (view.name === 'lesson' && view.slide === k && S.autoVoice) go('lesson', { i: view.i, slide: k + 1, dir: 1 }); }, 900);
+  });
   const scene = $('#scene');
   anim(scene, { x: [(view.dir || 1) * 60, 0], opacity: [0, 1], scale: [.97, 1] }, { type: 'spring', bounce: .25, duration: .6 });
   if (img) {
     const im = $('#simg');
     anim(im, { opacity: [0, 1] }, { duration: .6 });
-    // Ken Burns in, then the picture keeps "breathing" slowly so the scene never stands still
-    anim(im, { scale: [1.14, 1.03], x: k % 2 ? ['-3%', '1%'] : ['3%', '-1%'] }, { duration: 7, ease: 'easeOut' });
-    anim(im, { scale: [1.03, 1.07], y: ['0%', '-1.5%'] }, { delay: 7, duration: 9, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
+    // the camera never stands still: every card gets one of four slow moves, looping back and forth
+    const cams = [{ scale: [1.16, 1.04], x: ['-3%', '2%'] }, { scale: [1.04, 1.18], x: ['2%', '-2%'], y: ['1%', '-2%'] }, { scale: [1.15, 1.05], y: ['-3%', '2%'] }, { scale: [1.05, 1.17], x: ['-2%', '3%'] }];
+    anim(im, cams[k % 4], { duration: 11, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' });
     sceneFx(scene, sl);
     tilt(scene);
   } else anim($('#emo'), { scale: [.3, 1.08, 1], rotate: [-12, 0] }, { duration: .7 });
@@ -918,6 +1079,7 @@ function rQuiz() {
     <div class="bar"><i style="width:${(view.qi / qs.length) * 100}%"></i></div>
     <div class="q">${tx(q.q)}</div>
     <div id="qbody"></div>
+    <button class="helpbtn" id="help"><span class="hb-dove">${DOVE}</span> ${t('helpBtn')}</button>
     <div class="feedback">${narr(q.type === 'order' ? t('orderHint') : '🤔')}</div>
     <div class="controls" style="justify-content:flex-end"><button class="btn" id="next" style="visibility:hidden">${t('next')} ▶</button></div>`;
   $('#x').onclick = () => go('map');
@@ -925,6 +1087,27 @@ function rQuiz() {
   const finish = () => { next.style.visibility = 'visible'; anim(next, { scale: [.6, 1] }, { type: 'spring', bounce: .6 }); };
   next.onclick = () => view.qi + 1 < qs.length ? go('quiz', { ...view, qi: view.qi + 1 }) : endLesson();
   const praise = () => { const c = t('correct'); return '🎉 ' + c[Math.floor(Math.random() * c.length)]; };
+  let helped = false, closeHelp = null;
+  const helpBtn = $('#help');
+  anim(helpBtn, { y: [10, 0], opacity: [0, 1] }, { delay: .5, duration: .4 });
+  const giveHelp = (auto) => {
+    if (helped) return; helped = true; helpBtn.disabled = true; anim(helpBtn, { opacity: [1, .35] }, { duration: .3 });
+    if (q.type === 'choice') {
+      const wrongs = $$('.opt').filter(o => !o.disabled && +o.dataset.j !== q.c);
+      const cut = q.fixed ? null : wrongs[Math.floor(Math.random() * wrongs.length)];
+      closeHelp = lumiHelp(tx(q.h), cut ? t('helpCut') : '', null, () => {
+        if (!cut || cut.disabled) return;
+        cut.disabled = true; cut.classList.add('removed');
+        anim(cut, { opacity: [1, .25], x: [0, 14, 0], scale: [1, .96] }, { duration: .6 });
+      });
+    } else {
+      const nextItem = $$('.opt').find(o => !o.disabled && +o.dataset.j === stepRef());
+      closeHelp = lumiHelp('', t('helpNext'), nextItem);
+    }
+    if (!auto) view.mistakes++; // asking for help costs one star step, like a mistake
+  };
+  let stepRef = () => 0;
+  helpBtn.onclick = () => giveHelp(false);
 
   if (q.type === 'choice') {
     let tries = 0;
@@ -935,16 +1118,18 @@ function rQuiz() {
       const b = e.target.closest('.opt'); if (!b || b.disabled) return;
       if (+b.dataset.j === q.c) {
         b.classList.add('ok'); $$('.opt').forEach(o => { o.disabled = true; if (o !== b) o.classList.add('dim'); });
-        const p = tries === 0 ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt(b);
+        const p = tries === 0 && !helped ? 10 : 5; view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt(b); lumi('happy'); closeHelp && closeHelp(); helpBtn.style.visibility = 'hidden';
         anim(b, { scale: [1, 1.05, 1] }, { duration: .35 }); finish();
       } else {
-        tries++; view.mistakes++; b.classList.add('bad'); b.disabled = true;
+        tries++; view.mistakes++; lumi('think', 2600); b.classList.add('bad'); b.disabled = true;
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         say(`${t('wrong')}<br><span class="muted">💡 ${t('hint')}: ${tx(q.h)}</span>`);
+        if (tries === 1) setTimeout(() => giveHelp(true), 700);
       }
     });
   } else {
     let step = 0, miss = 0;
+    stepRef = () => step;
     const order = shuffle(q.items.map((_, j) => j));
     $('#qbody').innerHTML = `<div class="slots">${q.items.map((_, j) => `<span class="slot" id="s${j}">${j + 1}</span>`).join('')}</div>
       <div class="opts" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${order.map(j => `<button class="opt" data-j="${j}" style="font-size:16px">${tx(q.items[j])}</button>`).join('')}</div>`;
@@ -955,10 +1140,12 @@ function rQuiz() {
         const s = $('#s' + step); s.textContent = tx(q.items[step]); s.classList.add('f');
         anim(s, { scale: [.5, 1] }, { type: 'spring', bounce: .5 });
         b.disabled = true; b.classList.add('ok', 'dim'); step++;
-        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt($('.slots')); finish(); }
+        if (step === q.items.length) { const p = Math.max(5, 20 - miss * 3); view.pts += p; say(`${praise()} <b>+${p}</b>`); flyStar(b, p); burstAt($('.slots')); lumi('happy'); closeHelp && closeHelp(); helpBtn.style.visibility = 'hidden'; finish(); }
+        else $$('.opt.hinted').forEach(o => o.classList.remove('hinted'));
       } else {
-        miss++; view.mistakes++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        miss++; view.mistakes++; lumi('think', 2000); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         say(t('wrong'));
+        if (miss === 2) setTimeout(() => giveHelp(true), 600);
       }
     });
   }
@@ -983,6 +1170,7 @@ function rResult() {
     <div class="stars">${[1, 2, 3].map(s => `<span class="${s <= view.stars ? '' : 'off'}">⭐</span>`).join('')}</div>
     <div class="big-num">+<span id="cnt">0</span> <span style="font-size:20px" class="muted">${t('points')}</span></div>
     <div style="margin:18px 0;text-align:left">${narr(tx(l.takeaway))}</div>
+    ${l.fact ? `<div class="fact" id="fact"><div><b>🔎 ${t('dyk')}</b>${tx(l.fact)}</div><button class="btn sec iconbtn" id="factspk">🔊</button></div>` : ''}
     <div class="row" style="justify-content:center;flex-wrap:wrap">
       <button class="btn sec" id="again">↺ ${t('again')}</button>
       <button class="btn" id="map">${t('toMap')} 🗺️</button></div></div>`;
@@ -992,6 +1180,12 @@ function rResult() {
   $('#again').onclick = () => go('lesson', { i: view.i, slide: 0 });
   $('#map').onclick = () => go('map');
   if (view.stars === 3) confetti(30);
+  lumi('happy', 2500);
+  if (l.fact) {
+    anim($('#fact'), { x: [-40, 0], opacity: [0, 1] }, { delay: 1.1, duration: .5 });
+    $('#factspk').onclick = () => speak(tx(l.fact), `${l.id}_fact`);
+    autoSay(tx(l.fact), `${l.id}_fact`);
+  }
 }
 
 /* ---------- FINAL TEST ---------- */
